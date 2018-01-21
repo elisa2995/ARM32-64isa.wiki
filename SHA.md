@@ -100,3 +100,6 @@ In AArch64, there are 8 registers dedicated to passing parameters and there are 
 
 
 EXAMPLES!!
+
+<h3>Statistics</h3>
+To compare performances of the two algorithm we have run them 20 times each and we have aggregate data into a boxplot, shown in the figure below ![](https://github.com/elisa2995/ARM32-64isa/blob/master/media/SHAPerfComp.png)
