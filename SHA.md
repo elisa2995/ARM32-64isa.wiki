@@ -23,7 +23,7 @@ Anyways this was a good startpoint to see the differences between the two instru
 <td><code>stp	Xn, Xm, [sp, #-16]!</code>
 
 <code>ldp Xn, Xm, [sp], #16</code></td>
-<td>In 64 bit isa there are not <code>push</code> and <code>pop</code> instructions, so to do these operations you have to directly store and load the values into the stack. You can take advantage of the instructions <code>stp</code> and <code>ldp</code> that allow you, respectively, to store and load 2 registers at a time (in this way it's easier to maintain the alignment of the stack, that has to be 16 bytes(example: lines 68, 86 sha256.s, lines 75,94 sha512.s))</td>
+<td>In 64 bit isa there are not <code>push</code> and <code>pop</code> instructions, so to do these operations you have to directly store and load the values into the stack. You can take advantage of the instructions <code>stp</code> and <code>ldp</code> that allow you, respectively, to store and load 2 registers at a time (in this way it's easier to maintain the alignment of the stack, that has to be 16 bytes)(example: lines 68, 86 sha256.s, lines 75,94 sha512.s)</td>
 </tr>
 <tr>
 <td><code>bx lr</code></td>
@@ -38,6 +38,51 @@ Anyways this was a good startpoint to see the differences between the two instru
 <td>In 64 bit isa there is not an instruction that performs the reverse subtract without carry so you have to do it in two separate steps
 (example: line 106 sha256.s, lines 117-118 sha512.s)</td>
 </tr>
+<tr>
+<td> <code>Operation{cond}{S} </code></td>
+<td> <code>Operation{S} </code></td>
+<td> In 64 bit isa the predicators can only be added to the branch instructon <code>b</code> while in 32 bit isa it's possible to use them with generic instructions </td>
+</tr>
 </table>
-align
-balign
+
+Other differences we found out are:
+<table>
+<tr>
+<th width=200>32 bit </th>
+<th width=200>64 bit </th>
+<th width=50>Comments</th>
+</tr>
+<tr>
+<td><code>r0-r15</code></td>
+<td><code>x0-x30</code></td>
+<td>In 64 bit architecture there are 31 integer registers in user mode, while in 32 bit there are only 16 of them. One of the particularity of AArch64 is that the program counter <code>pc</code> is no longer accessible.  </td>
+</tr>
+<tr>
+<td><code>.align 2</code>
+
+<code>.balign 4</code></td>
+<td><code>.align 4</code>
+
+<code>.balign 8</code>
+</td>
+<td>The alignment is of course different in the two architectures because the work with 32 and 64 bit respectively</td>
+</tr>
+<tr>
+<td><code>r0-r4</code> passing parameters regs
+
+<code>r5-r12</code> callee-saved regs
+</td>
+<td><code>x0-x7</code> passing parameters regs
+
+<code>x8-x18</code> caller-saved regs
+
+<code>x19-x28</code> callee-saved regs
+</td>
+<td>The Procedure Call standard is different in the two architectures:
+in AArch32, there are only 4 registers to use as function parameters and there are not caller-saved registers.
+In AArch64, there are 8 registers dedicated to passing parameters and there are also caller-saved registers. To maintened the parallelism between the arcitectures and to do the same instuctions(pushes, pops) we didn't use the caller-registers</td>
+</tr>
+</table>
+
+function call protocol
+conditional operations (ex?)
