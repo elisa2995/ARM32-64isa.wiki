@@ -17,15 +17,27 @@ Anyways this was a good startpoint to see the differences between the two instru
 <th width=50>Comments</th>
 </tr>
 <tr>
-<td><code>push</code>, <code>pop</code></td>
-<td><code>stp	Xn, Xm, [sp, #-16]!</code>, 
+<td><code>push {Rn, Rm}</code> 
+
+<code>pop {Rn, Rm}</code></td>
+<td><code>stp	Xn, Xm, [sp, #-16]!</code>
 
 <code>ldp Xn, Xm, [sp], #16</code></td>
-<td>In 64 bit isa there are not <code>push</code> and <code>pop</code> instructions, so to do these operations you have to directly store and load the values into the stack. You can take advantage of the instructions <code>stp</code> and <code>ldp</code> that allow you, respectively, to store and load 2 registers at a time (in this way it's easier to maintain the alignment of the stack, that has to be 16 bytes)</td>
+<td>In 64 bit isa there are not <code>push</code> and <code>pop</code> instructions, so to do these operations you have to directly store and load the values into the stack. You can take advantage of the instructions <code>stp</code> and <code>ldp</code> that allow you, respectively, to store and load 2 registers at a time (in this way it's easier to maintain the alignment of the stack, that has to be 16 bytes(example: lines 68, 86 sha256.s, lines 75,94 sha512.s))</td>
 </tr>
 <tr>
 <td><code>bx lr</code></td>
 <td><code>ret</code></td>
-<td>In 64 bit isa there is an instruction <code>ret</code> that directly branches to the address contained in <code>lr</code> (<code>pc</code> <= <code>lr</code>)</td>
+<td>In 64 bit isa there is an instruction <code>ret</code> that directly branches to the address contained in <code>lr</code> (<code>pc</code> <= <code>lr</code>) (example: line 87 sha256.s, line 95 sha512.s)</td>
+</tr>
+<tr>
+<td><code>rsb Rn, Operand2</code></td>
+<td><code>mov Xn, Operand2	</code>				 
+
+<code>sub Xm, Xn, Xm </td></code>
+<td>In 64 bit isa there is not an instruction that performs the reverse subtract without carry so you have to do it in two separate steps
+(example: line 106 sha256.s, lines 117-118 sha512.s)</td>
 </tr>
 </table>
+align
+balign
