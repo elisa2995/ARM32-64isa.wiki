@@ -1,4 +1,3 @@
-# SHA
 From [Wikipedia](https://en.wikipedia.org/wiki/SHA-2): SHA-2 (Secure Hash Algorithm 2) is a set of cryptographic hash functions designed by the United States National Security Agency (NSA). Cryptographic hash functions are mathematical operations run on digital data; by comparing the computed "hash" (the output from execution of the algorithm) to a known and expected hash value, a person can determine the data's integrity. 
 
 SHA-256 and SHA-512 are hash functions computed with 32-bit and 64-bit words, respectively. They use different shift amounts and additive constants, but their structures are otherwise virtually identical, differing only in the number of rounds.
@@ -14,8 +13,8 @@ The two sources are linked together as you can see in the makefile (<a href="htt
 <br>
 The entry point of the program is the main() function in shaxx.c. 
 <ul>
-<li> The C program has the task of asking the user to insert the text for which he wants to compute the hashing function. It allocates dynamically the necessary memory to store the input. At this point the program will start keeping track of the number of clock cycles passed, and immediately call the mainAsm function, which implements the whole algorithm logic.</li>
-<li> The Assembly part is organized in this way: there is a main (mainAsm) function, which is made global so that it can be called outside the assembly file. This function receives in input the address at which the input is memorized and its length. This function exploits other routines which implement the specific hash algorithm logic and updates the final hash. Once the algorithm finishes, the execution flows goes back to shaxx.c, which stops counting the clock cycles. The hash is printed on the screen together with the number of microseconds necessary for its computation. 
+<li> The C program has the task of asking the user to insert the text for which he wants to compute the hashing function. It <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.c#L34-L45">allocates dynamically</a> the necessary memory to store the input. At this point the program will start keeping track of the number of clock cycles passed, and immediately <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.c#L50-L51">call</a> the <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.s#L67">mainAsm</a> function, which implements the whole algorithm logic.</li>
+<li> The Assembly part is organized in this way: there is a main (mainAsm) function, which is made global (<a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.s#L57"><code>.global mainAsm</code></a>) so that it can be called outside the assembly file. This function receives in input the address at which the input is memorized and its length. This function exploits other routines which implement the specific hash algorithm logic and updates the final hash. Once the algorithm finishes, the execution flows goes back to shaxx.c, which <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.c#L52">stops counting</a> the clock cycles. The hash is printed on the screen together with the number of microseconds necessary for its computation. 
 </li>
 </ul>
 <br>
@@ -26,9 +25,9 @@ Implementing these algorithms was a good startpoint to see the differences betwe
 
 <table>
 <tr>
-<th width=200>32 bit isa</th>
-<th width=200>64 bit isa</th>
-<th width=50>Comments</th>
+<th width="25%">32 bit isa</th>
+<th width="25%">64 bit isa</th>
+<th >Comments</th>
 </tr>
 <tr>
 <td><code>push {Rn, Rm}</code> 
@@ -62,9 +61,9 @@ Implementing these algorithms was a good startpoint to see the differences betwe
 Other differences we found out are:
 <table>
 <tr>
-<th width=200>AArch32</th>
-<th width=200>AArch64</th>
-<th width=50>Comments</th>
+<th width="25%">AArch32</th>
+<th width="25%">AArch64</th>
+<th >Comments</th>
 </tr>
 <tr>
 <td><code>r0-r15</code></td>
@@ -79,7 +78,7 @@ Other differences we found out are:
 
 <code>.balign 8</code>
 </td>
-<td>The alignment is of course different in the two architectures because they work with 32 and 64 bit respectively</td>
+<td>The alignment is of course different in the two architectures because they work with 32 and 64 bit respectively. (Examples: <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.s#L17">32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/64bit/SHA512/sha512.s#L16">64 bits</a>)</td>
 </tr>
 <tr>
 <td><code>r0-r4</code> passing parameters regs
@@ -94,12 +93,9 @@ Other differences we found out are:
 </td>
 <td>The Procedure Call standard is different in the two architectures:
 in AArch32, there are only 4 registers to use as function parameters and there are not caller-saved registers.
-In AArch64, there are 8 registers dedicated to passing parameters and there are also caller-saved registers. To maintain the parallelism between the architectures and to do more or less the same number of instructions(pushes, pops) we didn't use the caller-registers</td>
+In AArch64, there are 8 registers dedicated to passing parameters and there are also caller-saved registers. To maintain the parallelism between the architectures and to do more or less the same number of instructions(pushes, pops) we didn't use the caller-saved registers. Therefore besides rare cases there is a direct correspondence between the registers used in the 32bits implementation and the ones used in the 64 bits implementation: when in 32 bit we use rn, in 64 bit we will use x(n+15).</td>
 </tr>
 </table>
-
-
-EXAMPLES!!
 
 <h3>Statistics</h3>
 To compare performances of the two algorithms we have run 20 times each algorithm with the same input string.
@@ -110,4 +106,4 @@ First we used the input "computer architectures" (22 characters) and then we use
 [[https://github.com/elisa2995/ARM32-64isa/blob/master/media/SHAPerfComp.png]]
 </center>
 
-As you can see from the picture, the algorithm running in AArch64 is faster than the on in AArch32.
+As you can see from the picture, the algorithm running in AArch64 is faster than the on in AArch32, even though for each chunk it performs more computations (the message schedule array has 80 entry instead of 64).
