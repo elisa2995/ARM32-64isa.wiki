@@ -2,7 +2,7 @@
 ## Comparison between ARM 32 bit and ARM 64-bit instruction sets and performances on a Raspberry Pi 3 model B.
 
 To compare the two different instruction sets and performances we decided to implement different programs:
-* secure hash algorithm (SHA) in its two variants SHA256(32 bit) and SHA512(64 bit) 
+* secure hash algorithm ([SHA](https://github.com/elisa2995/ARM32-64isa/wiki/SHA)) in its two variants SHA256(32 bit) and SHA512(64 bit) 
 * programs that use the GPIO
 
 ### Setup
