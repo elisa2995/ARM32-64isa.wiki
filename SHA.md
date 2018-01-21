@@ -102,4 +102,12 @@ In AArch64, there are 8 registers dedicated to passing parameters and there are 
 EXAMPLES!!
 
 <h3>Statistics</h3>
-To compare performances of the two algorithm we have run them 20 times each and we have aggregate data into a boxplot, shown in the figure below ![](https://github.com/elisa2995/ARM32-64isa/blob/master/media/SHAPerfComp.png)
+To compare performances of the two algorithms we have run 20 times each algorithm with the same input string.
+First we used the input "computer architectures" (22 characters) and then we used an entire paragraph from a Lorem Ipsum generator (771 characters). We have aggregated data into boxplots, shown in the figure below:
+<br><br>
+
+<center>
+[[https://github.com/elisa2995/ARM32-64isa/blob/master/media/SHAPerfComp.png]]
+</center>
+
+As you can see from the picture, the algorithm running in AArch64 is faster than the on in AArch32.
