@@ -3,7 +3,7 @@
 
 To compare the two different instruction sets and performances we decided to implement different programs:
 * secure hash algorithm ([SHA](https://github.com/elisa2995/ARM32-64isa/wiki/SHA)) in its two variants SHA256(32 bit) and SHA512(64 bit) 
-* programs that use the GPIO
+* programs that interact with input and output through the [GPIO](https://github.com/elisa2995/ARM32-64isa/wiki/GPIO)
 
 ### Setup
 First of all, it is necessary to install two different operating systems on the Raspberry Pi, one working at 32 bits and one at 64 bits. It's recommended to use two different SD cards.
