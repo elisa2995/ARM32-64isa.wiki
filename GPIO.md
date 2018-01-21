@@ -9,7 +9,7 @@ Then we focused our attention to how manage the GPIO from assembly and we receiv
 
 We created different programs that uses the GPIO:
 * [BlinkLED](): simple program that configures a pin as output and blinks a LED connected to it.
-* Button: simple program that configures a pin as input and counts how many times a button connected to the pin is pressed.
+* [Button](): simple program that configures a pin as input and counts how many times a button connected to the pin is pressed.
 * [ButtonLED](): it combines the two previous programs, blinking a LED when a button is pressed.
 * [Distance](): program that interacts with an ultrasound distance sensor and tells the user if an object has been detected.
 * [DistanceTimer](): programs that integrates the previous one, exploiting the functionalities of the System Timer of the GPIO (see Broadcom peripheral specification, page 172) to calculate the distance at which an object is detected.
