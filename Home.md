@@ -16,6 +16,6 @@ When the boot is completed, you should verify to have on your OS a working versi
 
 To work with the Raspberry Pi you could attach it to a monitor, a mouse and a keyboard, but we decided to use it remotely from our laptops. We linked it with an ethernet cable to a modem and we accessed it exploiting the network protocol SSH.
 If you use Linux you can use this protocol directly from the command line (ssh username@remoteIP), while if you are on Windows you can download [PuTTY](https://www.putty.org/), an SSH and telnet client. The default username and password can be found in the documentation of the OS running on the board (Rasbian: username=pi pwd=raspberry; Gentoo: username=demouser pwd=raspberrypi64).
-Moreover, you have to verify that ssh is enabled on your Raspberry Pi (for example it's disabled by default on Rasbian). You also have to find the IP address of the device and to do so we used an android app, [fing](https://play.google.com/store/apps/details?id=com.overlook.android.fing). 
+Moreover, you have to verify that SSH is enabled on your Raspberry Pi (for example it's disabled by default on Rasbian). You also have to find the IP address of the device and to do so we used an android app, [fing](https://play.google.com/store/apps/details?id=com.overlook.android.fing). 
 
 Since we decided to work remotely we exploited the SSH file transfer protocol to transfer files from our laptops to the board, using a sftp client ([FileZilla](https://filezilla-project.org/download.php)).
