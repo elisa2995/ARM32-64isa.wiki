@@ -7,8 +7,18 @@ We implemented SHA-256 on the 32 bit OS, following the Wikipedia pseudocode that
 
 We did the same for SHA-512 on the 64 bit OS, with the pseudocode that you can find [here](https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/pseudocodeSHA512.txt).
 
-Implementing these algorithms is all about following the rules, so there is not much to explain.
-Anyways this was a good startpoint to see the differences between the two instruction sets:
+<h3>How the program works</h3>
+Implementing these algorithms is all about following the rules, so there are only a few things to point out about out implementation. 
+The program consists of 2 source files, one implemented in C (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/sha256.c">sha256.c</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/sha512.c">sha512.c</a>)and the other one in Assembly (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/sha256.s">sha256.s</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/sha512.s">sha512.s</a>).
+The two sources are linked together as you can see in the makefile (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/makefile">makefileSha256</a>,<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/makefile">makefileSha512</a>).
+<br>
+The entry point of the program is the main() function in shaxx.c. 
+<ul>
+<li> The C program has the task of asking the user to insert the text for which he wants to compute the hashing function. It allocates dynamically the necessary memory to store the input. At this point the program will start keeping track of the number of clock cycles passed, and immediately call the mainAsm function, which implements the whole algorithm logic.</li>
+<li> The Assembly part is organized in this way: there is a main (mainAsm) function, which is made global so that it can be called outside the assembly file. This function has to receive in input the address at which the input was memorized and its length. This function exploits other routines which implement the specific hashing algorithm logic and updates the final hash. Once the algorithm finishes, the execution flows goes back to shaxx.c, which will stop counting the clock cycles. The hash is now printed on the screen together with the number of microseconds necessary for its computation. 
+</li>
+<br>
+Implementing these algorithms was a good startpoint to see the differences between the two instruction sets:
 
 <table>
 <tr>
@@ -80,7 +90,7 @@ Other differences we found out are:
 </td>
 <td>The Procedure Call standard is different in the two architectures:
 in AArch32, there are only 4 registers to use as function parameters and there are not caller-saved registers.
-In AArch64, there are 8 registers dedicated to passing parameters and there are also caller-saved registers. To maintened the parallelism between the arcitectures and to do the same instuctions(pushes, pops) we didn't use the caller-registers</td>
+In AArch64, there are 8 registers dedicated to passing parameters and there are also caller-saved registers. To maintain the parallelism between the architectures and to do the same instructions(pushes, pops) we didn't use the caller-registers</td>
 </tr>
 </table>
 
