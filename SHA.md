@@ -8,16 +8,20 @@ We implemented SHA-256 on the 32 bit OS, following the Wikipedia pseudocode that
 We did the same for SHA-512 on the 64 bit OS, with the pseudocode that you can find [here](https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/pseudocodeSHA512.txt).
 
 <h3>How the program works</h3>
-Implementing these algorithms is all about following the rules, so there are only a few things to point out about out implementation. 
+Implementing these algorithms is all about following the rules, so there are only a few things to point out about our implementation. 
 The program consists of 2 source files, one implemented in C (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/sha256.c">sha256.c</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/sha512.c">sha512.c</a>)and the other one in Assembly (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/sha256.s">sha256.s</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/sha512.s">sha512.s</a>).
 The two sources are linked together as you can see in the makefile (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/makefile">makefileSha256</a>,<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/makefile">makefileSha512</a>).
 <br>
 The entry point of the program is the main() function in shaxx.c. 
 <ul>
 <li> The C program has the task of asking the user to insert the text for which he wants to compute the hashing function. It allocates dynamically the necessary memory to store the input. At this point the program will start keeping track of the number of clock cycles passed, and immediately call the mainAsm function, which implements the whole algorithm logic.</li>
-<li> The Assembly part is organized in this way: there is a main (mainAsm) function, which is made global so that it can be called outside the assembly file. This function has to receive in input the address at which the input was memorized and its length. This function exploits other routines which implement the specific hashing algorithm logic and updates the final hash. Once the algorithm finishes, the execution flows goes back to shaxx.c, which will stop counting the clock cycles. The hash is now printed on the screen together with the number of microseconds necessary for its computation. 
+<li> The Assembly part is organized in this way: there is a main (mainAsm) function, which is made global so that it can be called outside the assembly file. This function receives in input the address at which the input is memorized and its length. This function exploits other routines which implement the specific hash algorithm logic and updates the final hash. Once the algorithm finishes, the execution flows goes back to shaxx.c, which stops counting the clock cycles. The hash is printed on the screen together with the number of microseconds necessary for its computation. 
 </li>
+</ul>
 <br>
+
+<h3>Differences</h3>
+
 Implementing these algorithms was a good startpoint to see the differences between the two instruction sets:
 
 <table>
@@ -58,14 +62,14 @@ Implementing these algorithms was a good startpoint to see the differences betwe
 Other differences we found out are:
 <table>
 <tr>
-<th width=200>32 bit </th>
-<th width=200>64 bit </th>
+<th width=200>AArch32</th>
+<th width=200>AArch64</th>
 <th width=50>Comments</th>
 </tr>
 <tr>
 <td><code>r0-r15</code></td>
 <td><code>x0-x30</code></td>
-<td>In 64 bit architecture there are 31 integer registers in user mode, while in 32 bit there are only 16 of them. One of the particularity of AArch64 is that the program counter <code>pc</code> is no longer accessible.  </td>
+<td>In 64 bit architecture there are 31 integer registers in user mode, while in 32 bit there are only 16 of them. Particularities of AArch64 is that the program counter <code>pc</code> is no longer accessible and there is a dedicate stack pointer <code>sp</code>. On the contrary, in AArch32 the <code>pc</code> is accesible from register <code>r15</code> and the<code>sp</code> is saved in register<code>r13</code>.</td>
 </tr>
 <tr>
 <td><code>.align 2</code>
@@ -75,7 +79,7 @@ Other differences we found out are:
 
 <code>.balign 8</code>
 </td>
-<td>The alignment is of course different in the two architectures because the work with 32 and 64 bit respectively</td>
+<td>The alignment is of course different in the two architectures because they work with 32 and 64 bit respectively</td>
 </tr>
 <tr>
 <td><code>r0-r4</code> passing parameters regs
@@ -90,9 +94,9 @@ Other differences we found out are:
 </td>
 <td>The Procedure Call standard is different in the two architectures:
 in AArch32, there are only 4 registers to use as function parameters and there are not caller-saved registers.
-In AArch64, there are 8 registers dedicated to passing parameters and there are also caller-saved registers. To maintain the parallelism between the architectures and to do the same instructions(pushes, pops) we didn't use the caller-registers</td>
+In AArch64, there are 8 registers dedicated to passing parameters and there are also caller-saved registers. To maintain the parallelism between the architectures and to do more or less the same number of instructions(pushes, pops) we didn't use the caller-registers</td>
 </tr>
 </table>
 
-function call protocol
-conditional operations (ex?)
+
+EXAMPLES!!
