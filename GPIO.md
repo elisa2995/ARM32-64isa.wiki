@@ -29,7 +29,8 @@ At the end of the program is important to unmap the mapped memory and close the 
 <li><code>int munmap(void *addr, size_t length)</code><br> in which you specify the virtual memory address where to start unmapping and how many bytes you have previously mapped </li>
 <li><code>int close(int fd)</code><br> which closes the file descriptor, so that it no longer refers to the file and may be reused</li>
 </ul>
- 
+
+<h3>Our programs</h3> 
 We created different programs that uses the GPIO:
 * [BlinkLED](https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED): simple program that configures a pin as output and blinks a LED connected to it.
 * [Button](https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-02_Button): simple program that configures a pin as input and counts how many times a button connected to the pin is pressed.
