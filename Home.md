@@ -14,8 +14,10 @@ For the 64 bit OS we decided to install Gentoo, which has a full documented wiki
 
 When the boot is completed, you should verify to have on your OS a working version of the GNU Project Debugger ([GDB](https://www.gnu.org/software/gdb/)) for debugging purposes.
 
-To work with the Raspberry Pi you could attach it to a monitor, a mouse and a keyboard, but we decided to use it remotely from our laptops. We linked it with an ethernet cable to a modem and we accessed it exploiting the network protocol SSH.
-If you use Linux you can use this protocol directly from the command line (ssh username@remoteIP), while if you are on Windows you can download [PuTTY](https://www.putty.org/), an SSH and telnet client. The default username and password can be found in the documentation of the OS running on the board (Rasbian: username=pi pwd=raspberry; Gentoo: username=demouser pwd=raspberrypi64).
-Moreover, you have to verify that SSH is enabled on your Raspberry Pi (for example it's disabled by default on Rasbian). You also have to find the IP address of the device and to do so we used an android app, [fing](https://play.google.com/store/apps/details?id=com.overlook.android.fing). 
+To work with the Raspberry Pi you could simply attach it to a monitor, a mouse and a keyboard but we found it easier to work with it remotely from our laptop, but if it is not your case you can skip the next paragraph.
 
-Since we decided to work remotely we exploited the SSH file transfer protocol to transfer files from our laptops to the board, using a sftp client ([FileZilla](https://filezilla-project.org/download.php)).
+<h3> Working remotely with the Raspberry Pi</h3>
+To work remotely with our board, we had to link it with an ethernet cable to a modem; in this way we were able to access it exploiting the network protocol SSH.
+If you use Linux you can use this protocol directly from the command line (ssh username@remoteIP), while if you are on Windows you can download <a href="https://www.putty.org/">PuTTY</a>, an SSH and telnet client. The default username and password can be found in the documentation of the OS running on the board (Rasbian: username=pi pwd=raspberry; Gentoo: username=demouser pwd=raspberrypi64).
+<br>Moreover, you have to verify that SSH is enabled on your Raspberry Pi (for example it's disabled by default on Rasbian). You also have to find the IP address of the device and to do so we used an android app, <a href="https://play.google.com/store/apps/details?id=com.overlook.android.fing">fing</a>. 
+Since we decided to work remotely we exploited the SSH file transfer protocol to transfer files from our laptops to the board, using a sftp client (<a href="https://filezilla-project.org/download.php">FileZilla</a>).
