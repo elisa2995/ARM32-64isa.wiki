@@ -1,4 +1,3 @@
-INITIALIZATION BUTTON: TO DO!
 The goal of this program is decrementing a counter each time a button is pressed.
 
 <h3>Setup</h3>
