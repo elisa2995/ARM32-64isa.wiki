@@ -21,6 +21,7 @@ In this program we need to :
 <li>Read the state of the button and decrement consequently a counter</li>
 </ol>
 
+<h4 id="#readState"> Read the state of a pin </h4>
 The implementation of the read function is made in gpioPinRead.s files (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/02_Button/gpioPinRead32.s">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/02_Button/gpioPinRead64.s">64bit</a>).
 These functions need as input the address of the GPIO in mapped memory and the number of the pin of which you want to read the state.<br>
 First of all, you have to find the address of GPLEV0-GPLEV1 registers, the registers in which there is saved the state of the pins (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO#pinSetting">GPIO introduction</a>). To do so you simply have to add the offset of GPLEV (you can find it on Broadcom documentation) to the GPIO address in mapped memory.
