@@ -19,16 +19,20 @@ The following images show how you have to connect the led to the board. Starting
 <hr>
 <h3> How the program works </h3>
 The program consists of 4 source files, each of them implementing a different functionality. Has you may already have understood from the <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO">GPIO introduction</a>, in this program we will need to : 
+
 <ol>
-<li>Map the GPIO memory to a main memory location so that we can access it</li>
-<li>Configure the pin function</li>
+<li><a href="#mapping">Map the GPIO memory to a main memory location so that we can access it</a></li>
+<li><a href="#configure">Configure the pin function</a></li>
 <li>Initialize the voltage of the pin to Vcc, to be sure that our LED is initially off</li>
 <li>Switch 5 times between LOW and HIGH voltage, waiting 1 second in each state, to make the LED blink</li>
 </ol>
+
 We now analyze how each of these functionalities is implemented:
-<h4>1 - Mapping the GPIO memory to a main memory location</h4>
+
+<h4 id="mapping">1 - Mapping the GPIO memory to a main memory location</h4>
+
 This functionality is implemented in the assembly file blinkLEDxx.s.
-As explained in the intro, we first need to open the device file, which in case we're working with Raspian (32bits) is <code>dev/gpiomem</code>, while in Gentoo (64bits) is <code>dev/mem</code>. 
+As explained in the intro, we first need to open the device file, which in case we're working with Raspbian (32bits) is <code>dev/gpiomem</code>, while in Gentoo (64bits) is <code>dev/mem</code>. 
 Calling the open function is straightforward: since it needs 2 parameters, we need to load them in the first two registers (r0,r1 - x0,x1) as established by the Procedure Call standard. Then we just branch and link to the function, which will return in register r0(/x0) the file descriptor.
 <table>
 <tr>
@@ -55,7 +59,7 @@ bl      open
 </tr>
 </table>
 The following instructions check that the file was opened correctly (open returns a -1 if an error occurred) and eventually print a message on the screen and exit the program.
-<br>
+<br><br>
 Once the file is opened correctly, we can use the file descriptor returned by open to map the memory to a main memory location. As we have already seen in the intro, the <code>mmap</code> function requires 6 arguments, but the calling procedure for AARCH32 reserves only 4 register to pass parameters. This means that the function will look for the last two parameters at the top 2 positions of the stack. Therefore when working with the 32bit OS we will need to push them into the stack and pop them once the function is called, while with 64 bits we can use x0,...,x5 with no problem:
 <table>
 <tr>
@@ -97,4 +101,4 @@ Once the file is opened correctly, we can use the file descriptor returned by op
 </tr>
 </table>
 
-
+<h4 id="configure">2 - Configure the pin function</h4>
