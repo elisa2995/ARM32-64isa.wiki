@@ -37,7 +37,7 @@ First of all, you have to find the address of GPLEV0-GPLEV1 registers, the regis
 </table>
 
 Then you have to find in which GPLEV registers (GPLEV0 or GPLEV1) there is the field of the pin of interest and the position of this field.
-The number of the GPLEV register can be found dividing the number of the pin by 32 (in every register there are 32 bit, each one dedicated to a single pin). The relative pin position within the register is given by the remainder of this division. In this part of the cose, there are no many differences between the implementations in the two different architectures, in fact, as you can see below, in AArch64 we use Wn registers that are 32 bit long.
+The number of the GPLEV register can be found dividing the number of the pin by 32 (in every register there are 32 bit, each one dedicated to a single pin). The relative pin position within the register is given by the remainder of this division. In this part of the code, there are not many differences between the implementations in the two different architectures, in fact, as you can see below, in AArch64 we use Wn registers that are 32 bit long.
 <table>
 <tr>
 <th><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/02_Button/gpioPinRead32.s">32 bit</a></th>
