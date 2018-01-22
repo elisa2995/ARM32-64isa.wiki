@@ -31,7 +31,7 @@ At the end of the program is important to unmap the mapped memory and close the 
 <li><a href="http://man7.org/linux/man-pages/man2/close.2.html"><code>int close(int fd)</code></a><br> which closes the file descriptor, so that it no longer refers to the file and may be reused</li>
 </ul>
 
-<h3>GPIO pin setting</h3>
+<h3 id="pinSetting">GPIO pin setting</h3>
 (Refers to Broadcom <a href="https://www.raspberrypi.org/app/uploads/2012/02/BCM2835-ARM-Peripherals.pdf">documentation</a>)<br>
 <img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/BCM_GPIOregs.jpg"></img><br>
 To use a GPIO pin you first have to assign to it a functionality (input/output/alternate function). 
