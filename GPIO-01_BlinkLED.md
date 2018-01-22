@@ -64,33 +64,33 @@ Once the file is opened correctly, we can use the file descriptor returned by op
 <tr>
 <tr>
 <td><code><pre>
-    mov     r4, r0                  @ use r4 for file descriptor
-    ldr	r5, gpio		@ address of the GPIO
+    mov     r4, r0          @ use r4 for file descriptor
+    ldr	    r5, gpio	    @ address of the GPIO
     <b>push    {r4, r5}</b>
-    mov     r0, #NO_PREF     	@ let kernel pick memory
-    mov     r1, #PAGE_SIZE   	@ get 1 page of memory
-    mov     r2, #PROT_RDWR   	@ read/write this memory
-    mov     r3, #MAP_SHARED  	@ share with other processes
+    mov     r0, #NO_PREF    @ let kernel pick memory
+    mov     r1, #PAGE_SIZE  @ get 1 page of memory
+    mov     r2, #PROT_RDWR  @ read/write this memory
+    mov     r3, #MAP_SHARED @ share with other processes
     bl      mmap
-    <b>pop	{r4, r5}</b>
-    cmp     r0, -1          	@ check for error
-    bne     mmapOK          	@ no error, continue
-    ldr     r0, memErrAddr 		@ error, tell user
+    <b>pop     {r4, r5}</b>
+    cmp     r0, -1          @ check for error
+    bne     mmapOK          @ no error, continue
+    ldr     r0, memErrAddr  @ error, tell user
     bl      printf
-    b       closeDev        	@ and close /dev/gpiomem
+    b       closeDev        @ and close /dev/gpiomem
 </pre></code></td>
 <td><code><pre>
-    mov     x19, x0          // use x19 for file descriptor
+    mov     x19, x0         // use x19 for file descriptor
     mov     x0, #NO_PREF    // let kernel pick memory
     mov     x1, #PAGE_SIZE  // get 1 page of memory	
     mov     x2, #PROT_RDWR  // read/write this memory
     mov     x3, #MAP_SHARED // share with other processes	
-    <b>mov	x4, x19		// <b>/dev/mem</b> file descriptor</b>
-    <b>ldr 	x5, gpio	// address of GPIO</b>
+    <b>mov     x4, x19	    // <b>/dev/mem</b> file descriptor</b>
+    <b>ldr     x5, gpio        // address of GPIO</b>
     bl      mmap	
     cmp     x0, -1          // check for error
     bne     mmapOK          // no error, continue
-    ldr     x0, memErrAddr 	// error, tell user
+    ldr     x0, memErrAddr  // error, tell user
     bl      printf
     b       closeDev        // and close /dev/mem
 </pre></code></td>
