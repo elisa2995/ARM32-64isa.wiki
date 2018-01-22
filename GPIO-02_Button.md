@@ -27,8 +27,8 @@ First of all, you have to find the address of GPLEV0-GPLEV1 registers, the regis
 
 <table>
 <tr>
-<th width="50%">32 bit</th>
-<th width="50%">64 bit</th>
+<th >32 bit</th>
+<th >64 bit</th>
 </tr>
 <tr>
 <td><code> add     r4, r0, GPLEV0    @ pointer to GPLEV regs.</code></td>
@@ -40,23 +40,29 @@ Then you have to find in which GPLEV registers (GPLEV0 or GPLEV1) there is the f
 The number of the GPLEV register can be found dividing the number of the pin by 32 (in every register there are 32 bit, each one dedicated to a single pin). The relative pin position within the register is given by the remainder of this division. In this part of the cose, there are no many differences between the implementations in the two different architectures, in fact, as you can see below, in AArch64 we use Wn registers that are 32 bit long.
 <table>
 <tr>
-<th width="50%">32 bit</th>
-<th width="50%">64 bit</th>
+<th >32 bit</th>
+<th >64 bit</th>
 </tr>
 <tr>
 <td><pre><code> 
-        lsr	r0, r5, #DIV_32	@ pinNumber/32 = GPLEV number
-	lsl	r1, r0, #DIV_32	@ r1 = GPLEV number * 32 to compute the remainder
-        sub     r1, r5, r1      @     for relative pin position
-        lsl     r0, r0, #W_SHIFT@ 4 bytes in a register, r0 = offset
-        add     r0, r0, r4      @ address of GPLEVn, r0 = base + offset</code></pre></td>
+lsr r0, r5, #DIV_32 @ pinNumber/32 = GPLEV number
+lsl r1, r0, #DIV_32 @ r1 = GPLEV number * 32 to 
+                    @ compute the remainder
+sub r1, r5, r1      @ for relative pin position
+lsl r0, r0, #W_SHIFT@ 4 bytes in a register, 
+                    @ r0 = offset
+add r0, r0, r4      @ address of GPLEVn, 
+                    @ r0 = base + offset</code></pre></td>
 
 <td><pre><code> 
-        lsr	w15, w20, #DIV_32		// pinNumber/32 = GPLEV number
-	lsl	w16, w15, #DIV_32		// w16= GPLEV number * 32  to compute the remainder
-        sub     w16, w20, w16      		//     for relative pin position        
-        lsl     w15, w15, #W_SHIFT		// 4 bytes in a register, w15=offset			
-        add     x15, x15, x19      		// address of GPSETn, w15=base+offset</code></pre></td>
+lsr w15, w20, #DIV_32 // pinNumber/32 = GPLEV number
+lsl w16, w15, #DIV_32 // w16= GPLEV number * 32  
+                      // to compute the remainder
+sub w16, w20, w16     // for relative pin position        
+lsl w15, w15, #W_SHIFT// 4 bytes in a register, 
+                      // w15=offset			
+add x15, x15, x19     // address of GPSETn, 
+                      // w15=base+offset</code></pre></td>
 </tr>
 </table>
 
@@ -65,20 +71,77 @@ It is important to notice that in AArch64 the load is performed with the instruc
 
 <table>
 <tr>
-<th width="50%">32 bit</th>
-<th width="50%">64 bit</th>
+<th >32 bit</th>
+<th >64 bit</th>
 </tr>
 <tr>
 <td><pre><code> 
-        ldr     r2, [r0]        @ get entire register
-	lsr	r2, r2, r1	@ move the pin of interest in the lowest bit of the register
-	and 	r2, r2, #0x1	@ keep only the bit of interest		
-        mov     r0, r2          @ return if the pin is high/low</code></pre>
+ldr r2, [r0]    @ get entire register
+lsr r2, r2, r1	@ move the pin of interest in 
+                @ the lowest bit of the register
+and r2, r2, #0x1@ keep only the bit of interest		
+mov r0, r2      @ return if the pin is high/low
+</code></pre>
 
 <td><pre><code> 
-        ldrsw   x17, [x15]	// get entire 32 bit register
-	lsr	w17, w17, w16	// move the pin of interest in the lowest bit of the register
-	and 	w17, w17, #0x1	// keep only the bit of interest
-        mov     w0, w17         // return if the pin is high/low</code></pre></td>
+ldrsw x17, [x15]  // get entire 32 bit register
+lsr x17, w17, w16 // move the pin of interest in 
+                  // the lowest bit of the register
+and w17, w17, #0x1// keep only the bit of interest
+mov w0, w17       // return if the pin is high/low
+</code></pre></td>
+</tr>
+</table>
+
+The function gpioPinRead is called from the main function in both implementations (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/02_Button/button32.s">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/02_Button/button64.s">64bit</a>).
+In the main there are two loop:
+<ul>
+<li>an outer loop (countLoop) that  each time the button is pushed print on screen the value od the counter and decrement it</li>
+<li>an inner loop (readAgain) that keeps reading the state of the button and ends only when an HIGH level is being detected</li>
+</ul>
+There are no important differences btween the implementations in the two architectures.
+<table>
+<tr>
+<th >32 bit</th>
+<th >64 bit</th>
+</tr>
+<tr>
+<td><pre><code> 
+countLoop:
+readAgain:
+  ldr     r0, =100000	@ wait 100 ms
+  bl	usleep 
+  mov 	r0, r5		@ GPIO programming memory
+  mov 	r1, PIN_BTN	@ pin to read
+  bl 	gpioPinRead
+  cmp	r0, #1		@ r0=1 if the button is pressed
+  bne	readAgain
+@ Print the value of the counter		
+  mov	r1, r6
+  sub	r1, r1, #1
+  ldr	r0, messageAddr
+  bl	printf	 
+  subs    r6, r6, 1      @ decrement counter
+  bgt     countLoop      @ loop until 0
+</code></pre>
+<td><pre><code> 
+countLoop:
+readAgain:
+  ldr	x0, =100000	// wait 0.1 s
+  bl 	usleep
+  mov 	x0, x20		// programming memory
+  mov 	x1, #PIN_BTN 	// pin to read
+  bl 	gpioPinRead
+  cmp	x0, #1		// x0=1 if the button is pressed
+  bne	readAgain
+// Print the value of the counter
+  ldr 	x0, messageAddr
+  mov	x1, x21
+  sub	x1, x1, #1
+  bl 	printf		
+  subs    x21, x21, #1  // decrement counter
+  bgt     countLoop   	// loop until 0
+        
+</code></pre></td>
 </tr>
 </table>
