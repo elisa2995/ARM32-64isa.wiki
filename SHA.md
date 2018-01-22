@@ -2,9 +2,9 @@ From [Wikipedia](https://en.wikipedia.org/wiki/SHA-2): SHA-2 (Secure Hash Algori
 
 SHA-256 and SHA-512 are hash functions computed with 32-bit and 64-bit words, respectively. They use different shift amounts and additive constants, but their structures are otherwise virtually identical, differing only in the number of rounds.
 
-We implemented SHA-256 on the 32 bit OS, following the Wikipedia pseudocode that you can find [here](https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/pseudocodeSHA256.txt).
+We implemented SHA-256 on the 32 bit OS, following the Wikipedia pseudocode that you can find [here](https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/pseudocodeSHA256.txt). You can find the source code of our implementation <a href="https://github.com/elisa2995/ARM32-64isa/tree/master/32bit/SHA256">here</a>.
 
-We did the same for SHA-512 on the 64 bit OS, with the pseudocode that you can find [here](https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/pseudocodeSHA512.txt).
+We did the same for SHA-512 on the 64 bit OS, with the pseudocode that you can find [here](https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/pseudocodeSHA512.txt). You can find the source code of our implementation <a href="https://github.com/elisa2995/ARM32-64isa/tree/master/64bit/SHA512">here</a>.
 
 <h3>How the program works</h3>
 Implementing these algorithms is all about following the rules, so there are only a few things to point out about our implementation. 
