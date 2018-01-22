@@ -30,7 +30,15 @@ At the end of the program is important to unmap the mapped memory and close the 
 <li><a href="http://man7.org/linux/man-pages/man2/close.2.html"><code>int close(int fd)</code></a><br> which closes the file descriptor, so that it no longer refers to the file and may be reused</li>
 </ul>
 
-<h3>Pin setting</h3>
+<h3>GPIO pin setting</h3>
+(Refers to Broadcom <a href="https://www.raspberrypi.org/app/uploads/2012/02/BCM2835-ARM-Peripherals.pdf">documentation</a>)<br>
+<img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/BCM_GPIOregs.jpg"></img><br>
+To use a GPIO pin you first have to assign to it a functionality (input/output/alternate function). 
+Functionalities of the pins are saved into the first GPIO registers, called GPFSEL0-GPFSEL5, in which 3 bits are dedicated to each pin. So to assign a functionality you have to enter the GPIO register in which the pin has its 3 bits and change them with the code of the functionality you want to have.
+After the configuration, if your GPIO pin is an output one, you can set its level, manipulating the GPIO registers GPSET0-GPSET1 and GPCLR0-GPCLR1. In these registers one bit is dedicated to each pin: writing 1 you set the level of the pin to high(GPSETn) or low(GPCLRn), while writing 0 you don't do anything (in this way you prevent changing the level of a pin that you are not using).
+If you want to read the level of a GPIO pin, usually an input one, you can access GPIO registers GPLEV0-GPLEV1, in which there is a bit for each GPIO pin. A 1 indicates that the level of the pin is high, whereas a 0 says that the level is low. 
+ 
+
 <h3>Our programs</h3> 
 We created different programs that uses the GPIO:
 <ul>
