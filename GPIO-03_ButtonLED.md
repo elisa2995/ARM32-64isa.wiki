@@ -11,6 +11,6 @@ Notice that at the beginning the voltage of the pins is floating, so it's import
 </table>
 
 <h3>How the program works</h3>
-This program is the integration of the programs <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED">BlinkLED</a> and <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-02_Button">Button</a>. 
+This program is the combination of the programs <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED">BlinkLED</a> and <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-02_Button">Button</a>. 
 You can read the main differences in the implementations between the two architectures at their descripyion pages and the code of this programs is <a href="https://github.com/elisa2995/ARM32-64isa/tree/master/32bit/GPIO/03_ButtonLED">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/tree/master/64bit/GPIO/03_ButtonLED">64bit</a>.
 
