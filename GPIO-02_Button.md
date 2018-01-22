@@ -1,2 +1,84 @@
-<img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/02_Button.png">
-<img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/02_ButtonCircuit.png">
+INITIALIZATION BUTTON: TO DO!
+The goal of this program is decrementing a counter each time a button is pressed.
+
+<h3>Setup</h3>
+<table>
+<tr>
+<td width="50%">The following images show how you have to connect the button to the board to let the program work. You have to connect three wires. The first goes from one leg of the button through a resistor (here 220 Ohm) to ground. The second goes from the corresponding leg of the button to Vcc (3,3 V). The third connects the first leg of the button to pin17 which reads the button's state. When the button is open (unpressed) there is no connection between the two legs of the button, so the pin is connected to ground (through the resistor) and we read a LOW. When the button is closed (pressed), it makes a connection between its two legs, connecting the pin to Vcc, so that we read a HIGH.
+Notice that at the beginning the voltage of the pin is floating, therefore it may happen that your button is already at a level HIGH before the program even starts. It's important to initialize the pin to GND so that at the beginning the button is at level LOW.</td>
+<td><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/02_Button.png"></td>
+<td width="15%"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/02_ButtonCircuit.png"></td>
+</tr>
+</table>
+
+<h3>How the program works</h3>
+The program consists of 3 source files, each of them implementing a different functionality. 
+In this program we need to :
+<ol>
+<li>Map the GPIO memory to a main memory location so that we can access it (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#mapping">blinkLED - Mapping the GPIO memory to a main memory location</a> explanation)</li>
+<li>Configure the pin function to input (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#configure">blinkLED - Configure the pin function</a> explanation)</li>
+<li>Initialize the voltage of the pin to GND (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED/_edit">blinkLED</a> explanation)</li>
+<li>Read the state of the button and decrement consequently a counter</li>
+</ol>
+
+The implementation of the read function is made in gpioPinRead.s files (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/02_Button/gpioPinRead32.s">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/02_Button/gpioPinRead64.s">64bit</a>).
+These functions need as input the address of the GPIO in mapped memory and the number of the pin of which you want to read the state.<br>
+First of all, you have to find the address of GPLEV0-GPLEV1 registers, the registers in which there is saved the state of the pins (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO#pinSetting">GPIO introduction</a>). To do so you simply have to add the offset of GPLEV (you can find it on Broadcom documentation) to the GPIO address in mapped memory.
+
+<table>
+<tr>
+<th width="50%">32 bit</th>
+<th width="50%">64 bit</th>
+</tr>
+<tr>
+<td><code> add     r4, r0, GPLEV0    @ pointer to GPLEV regs.</code></td>
+<td><code> add     x19, x0, GPLEV0  // pointer to GPSET regs.</code></td>
+</tr>
+</table>
+
+Then you have to find in which GPLEV registers (GPLEV0 or GPLEV1) there is the field of the pin of interest and the position of this field.
+The number of the GPLEV register can be found dividing the number of the pin by 32 (in every register there are 32 bit, each one dedicated to a single pin). The relative pin position within the register is given by the remainder of this division. In this part of the cose, there are no many differences between the implementations in the two different architectures, in fact, as you can see below, in AArch64 we use Wn registers that are 32 bit long.
+<table>
+<tr>
+<th width="50%">32 bit</th>
+<th width="50%">64 bit</th>
+</tr>
+<tr>
+<td><pre><code> 
+        lsr	r0, r5, #DIV_32	@ pinNumber/32 = GPLEV number
+	lsl	r1, r0, #DIV_32	@ r1 = GPLEV number * 32 to compute the remainder
+        sub     r1, r5, r1      @     for relative pin position
+        lsl     r0, r0, #W_SHIFT@ 4 bytes in a register, r0 = offset
+        add     r0, r0, r4      @ address of GPLEVn, r0 = base + offset</code></pre></td>
+
+<td><pre><code> 
+        lsr	w15, w20, #DIV_32		// pinNumber/32 = GPLEV number
+	lsl	w16, w15, #DIV_32		// w16= GPLEV number * 32  to compute the remainder
+        sub     w16, w20, w16      		//     for relative pin position        
+        lsl     w15, w15, #W_SHIFT		// 4 bytes in a register, w15=offset			
+        add     x15, x15, x19      		// address of GPSETn, w15=base+offset</code></pre></td>
+</tr>
+</table>
+
+The only thing left to do is reading the state of the pin of interest so we load the entire register and we shift it right to have the bit that indicates that state in the first position. After this we do an AND operation with the mask 0x1. In this way we obtain the value we are looking for.
+It is important to notice that in AArch64 the load is performed with the instruction <code>ldrsw   x17, [x15]</code>. <br><code>ldrsw   Xn, [Xm]</code> is a very usefull instruction that you can use when you need to retrieve only a word (32 bit) from the memory. In fact it goes to the address specified by Xm, that can also not be a multiple of 8 bytes(normal <code>ldr</code> gives segmentation fault with this type of addresses), and retrieves only a word that is saved in the lowest part of Xn, so Wn.
+
+<table>
+<tr>
+<th width="50%">32 bit</th>
+<th width="50%">64 bit</th>
+</tr>
+<tr>
+<td><pre><code> 
+        ldr     r2, [r0]        @ get entire register
+	lsr	r2, r2, r1	@ move the pin of interest in the lowest bit of the register
+	and 	r2, r2, #0x1	@ keep only the bit of interest		
+        mov     r0, r2          @ return if the pin is high/low</code></pre>
+
+<td><pre><code> 
+        ldrsw   x17, [x15]	// get entire 32 bit register
+	lsr	w17, w17, w16	// move the pin of interest in the lowest bit of the register
+	and 	w17, w17, #0x1	// keep only the bit of interest
+        mov     w0, w17         // return if the pin is high/low</code></pre></td>
+</tr>
+</table>
