@@ -66,8 +66,8 @@ add x15, x15, x19     // address of GPSETn,
 </tr>
 </table>
 
-The only thing left to do is reading the state of the pin of interest so we load the entire register and we shift it right to have the bit that indicates that state in the first position. After this we do an AND operation with the mask 0x1. In this way we obtain the value we are looking for.
-It is important to notice that in AArch64 the load is performed with the instruction <code>ldrsw   x17, [x15]</code>. <br><code>ldrsw   Xn, [Xm]</code> is a very usefull instruction that you can use when you need to retrieve only a word (32 bit) from the memory. In fact it goes to the address specified by Xm, that can also not be a multiple of 8 bytes(normal <code>ldr</code> gives segmentation fault with this type of addresses), and retrieves only a word that is saved in the lowest part of Xn, so Wn.
+The only thing left to do is reading the state of the pin of interest so we load the entire register and we shift it right to have the bit that indicates that state in the first position. After this, we do an AND operation with the mask 0x1. In this way, we obtain the value we are looking for.
+It is important to notice that in AArch64 the load is performed with the instruction <code>ldrsw   x17, [x15]</code>. <br><code>ldrsw   Xn, [Xm]</code> is a very useful instruction that you can use when you need to retrieve only a word (32 bit) from the memory. In fact, it goes to the address specified by Xm, that can also not be a multiple of 8 bytes(normal <code>ldr</code> gives segmentation fault with this type of addresses) and retrieves only a word that is saved in the lowest part of Xn, so Wn.
 
 <table>
 <tr>
