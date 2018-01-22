@@ -3,7 +3,7 @@ The aim of this program is to blink 5 times a led connected to pin 17.
 <table>
 <tr>
 <td width="50%">
-The following images show how you have to connect the led to the board. Starting from Vcc (3.3V) you have to connect a resistor (we used 200Ohm resistors) to the anode(+) of the LED, while its cathode is connected to pin 17. <br>A LED is a Diode, so to be turned on a suitable voltage has to be applied to its leads. Since the anode is at 3.3V, we need to connect the cathode to ground if we want to light the LED. 
+The following images show how you have to connect the led to the board. Starting from Vcc (3.3V) you have to connect a resistor (we used 220Ohm resistors) to the anode(+) of the LED, while its cathode is connected to pin 17. <br>A LED is a Diode, so to be turned on a suitable voltage has to be applied to its leads. Since the anode is at 3.3V, we need to connect the cathode to ground if we want to light the LED. 
 <br>Notice that at the beginning the voltage of the pin is floating, therefore it may happen that your LED is already on before the program even starts. It's important to initialize the pin to Vcc so that at the beginning the LED is off since the difference of potential at its leads is 0V.
 </td>
 <td >
@@ -104,4 +104,33 @@ Once the file is opened correctly, we can use the file descriptor returned by op
 <h4 id="configure">2 - Configure the pin function</h4>
 Now that we can access the GPIO registers, we need to configure the function of the pin, hence we need to modify the GPFSEL registers, which can be found at the beginning of the GPIO memory (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO#pinSetting">here</a>).
 <br>
-The part of the program that is in charge of configuring the pin functions is implemented in the assembly files gpioPinFSelectxx.s (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinFSelect32.s">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/gpioPinFSelect64.s">64bit</a>). This file basically consist of a single routine, which takes as input the address of the GPIO in mapped memory, the pin number and the desired function, and updates the right register accordingly. This routine will be called outside this file, hence it is made global through the global directive (<code>.global gpioPinFselect</code> (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinFSelect32.s#L18">32bit</a><a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/gpioPinFSelect64.s#L15">64bit</a>))
+The part of the program that is in charge of configuring the pin functions is implemented in the assembly files gpioPinFSelectxx.s (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinFSelect32.s">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/gpioPinFSelect64.s">64bit</a>). This file basically consist of a single routine, which takes as input the address of the GPIO in mapped memory, the pin number and the desired function, and updates the right register accordingly. This routine will be called outside this file, hence it is made global through the global directive (<code>.global gpioPinFselect</code> (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinFSelect32.s#L18">32bit</a>,<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/gpioPinFSelect64.s#L15">64bit</a>)).
+<br> The first thing to do here is to find out the address of the register that we want to modify. Each GPFsel register configures up to 10 pins, and reserver 3 bits for each pin (hence bit 30-31 are not used). As reported in the BCM2835 documentation at page 92, the function codes are:
+<ul>
+<li>000 = input</li>
+<li>001 = output</li>
+<li>100 = alternate function 0</li>
+<li>101 = alternate function 1</li>
+<li>110 = alternate function 2</li>
+<li>111 = alternate function 3</li>
+<li>011 = alternate function 4</li>
+<li>010 = alternate function 5</li>
+</ul>
+For the aim of this program we need to configure pin 17 as an ouput, therefore the third parameter passed to the function is 1 (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/blinkLED32.s#L86">32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/blinkLED64.s#L87">64bits</a>). 
+<br>The first thing to do now, is to find out the address of the register we're going to modify, which will be a base + an offset calculated as follows:
+<br><code>offset = (pinNumber/pins_per_regs)*4 (bytes for each register)</code> (which in our case is 17/10 = 1)
+<br>Next we have to find out which bits we have to modify, the "internal offset" in the register. To do so we calculate the remainder of the previous division <code>remainder = pinNumber - pinNumber*offset</code> and multiply it by 3, because each pin is configured by 3 bits (in our case remainder = 17-1*10=7). The remainder multiplied by 3 indicates the number of shifts that we have to perform to place the function number in the right position.
+The following images will make it all clearer:
+
+Here's the code to perform these operations:
+<table>
+<tr>
+<th>
+<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinFSelect32.s#L34-L54">32bits</a>
+</th>
+<th>
+<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/gpioPinFSelect64.s#L33-L55">64bits</a>
+</th>
+</tr>
+
+</table>
