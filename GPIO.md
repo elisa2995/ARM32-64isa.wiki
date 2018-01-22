@@ -1,6 +1,7 @@
 The General Purpose Input-Output of the Raspberry Pi 3 model B is composed of 26 pins. <br>
 From the Raspberry Pi [documentation](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md):
 GPIO pins can be configured as either general-purpose input, general-purpose output or as one of up to 6 special alternate settings, the functions of which are pin-dependent. <br>
+<img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/gpioPI3.png"></img><br>
 The chip integrated into the Raspberry Pi 3 is the BCM2835 Broadcom chip, you can find [here](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2835/BCM2835-ARM-Peripherals.pdf) (at page 89) the peripheral specification.
 
 To better understand how to work with the GPIO, we run, both in [32 bit](https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/01_BlinkLED/cLED/LED.c) and [64 bit](https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/01_BlinkLED/cLED/LED.c), a program in C that exploits functions of [WiringPi](http://wiringpi.com/), a GPIO Interface library for the Raspberry Pi. We looked at the source code of the library to see in detail which steps have to be done to enter the memory and manage the GPIO. <br>
