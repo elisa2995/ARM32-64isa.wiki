@@ -23,7 +23,7 @@ The program consists of 4 source files, each of them implementing a different fu
 <ol>
 <li><a href="#mapping">Map the GPIO memory to a main memory location so that we can access it</a></li>
 <li><a href="#configure">Configure the pin function</a></li>
-<li>Initialize the voltage of the pin to Vcc, to be sure that our LED is initially off</li>
+<li><a href="#initialize">Initialize the voltage of the pin to Vcc, to be sure that our LED is initially off</a></li>
 <li>Switch 5 times between LOW and HIGH voltage, waiting 1 second in each state, to make the LED blink</li>
 </ol>
 
@@ -34,6 +34,7 @@ We now analyze how each of these functionalities is implemented:
 This functionality is implemented in the assembly file blinkLEDxx.s.
 As explained in the intro, we first need to open the device file, which in case we're working with Raspbian (32bits) is <code>dev/gpiomem</code>, while in Gentoo (64bits) is <code>dev/mem</code>. 
 Calling the open function is straightforward: since it needs 2 parameters, we need to load them in the first two registers (r0,r1 - x0,x1) as established by the Procedure Call standard. Then we just branch and link to the function, which will return in register r0(/x0) the file descriptor.
+
 <table>
 <tr>
 <th><a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/blinkLED32.s#L53-L64">32bits</a></th>
@@ -58,14 +59,17 @@ bl      open
 </td>
 </tr>
 </table>
+
 The following instructions check that the file was opened correctly (open returns a -1 if an error occurred) and eventually print a message on the screen and exit the program.
+
 <br><br>
 Once the file is opened correctly, we can use the file descriptor returned by open to map the memory to a main memory location. As we have already seen in the intro, the <code>mmap</code> function requires 6 arguments, but the calling procedure for AARCH32 reserves only 4 register to pass parameters. This means that the function will look for the last two parameters at the top 2 positions of the stack. Therefore when working with the 32bit OS we will need to push them into the stack and pop them once the function is called, while with 64 bits we can use x0,...,x5 with no problem:
+
 <table>
 <tr>
 <th><a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/blinkLED32.s#L63-L79">32bits</a></th>
 <th><a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/blinkLED64.s#L63-L77">64bits</a></th>
-<tr>
+</tr>
 <tr>
 <td><code><pre>
     mov     r4, r0          @ use r4 for file descriptor
@@ -117,6 +121,7 @@ The part of the program that is in charge of configuring the pin functions is im
 <li>010 = alternate function 5</li>
 </ul>
 For the aim of this program we need to configure pin 17 as an ouput, therefore the third parameter passed to the function is 1 (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/blinkLED32.s#L86">32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/blinkLED64.s#L87">64bits</a>). 
+
 <br>The first thing to do now, is to find out the address of the register we're going to modify, which will be a base + an offset calculated as follows:
 <br><code>offset = (pinNumber/pins_per_regs)*4 (bytes for each register)</code> <br>
 (which in our case is (17/10)*4 = 1*4=4, you can see in the image that this is the correct offset that we need to access GPFSEL1). At this point we can load the register of interest, in order to modify its value and store it back. 
@@ -124,7 +129,8 @@ For the aim of this program we need to configure pin 17 as an ouput, therefore t
 <br>Next we have to find out which bits we have to modify, the "internal offset" in the register. To do so we calculate the remainder of the previous division 
 <br><code>remainder = pinNumber - pinNumber\*offset</code><br>
  and multiply it by 3, because each pin is configured by 3 bits (in our case remainder = 17-1*10=7 hence the internal offset will be 21, as you can see from the figure below). The internal offset indicates the number of shifts that we have to perform to place the function number in the right position.
-The following images will make it all clearer:
+
+<br>The following images will make it all clearer:
 <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/pin17FSEL.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/pin17FSEL.png"></a>
 At this point we can clear the 3 bits of intereset (<code>bic</code>) and then insert the new function with an <code>orr</code> instruction. Once we've done this, we're ready to store the value back into the memory.
 Here's the code to perform these operations:
@@ -138,9 +144,7 @@ Here's the code to perform these operations:
 </th>
 </tr>
 <tr>
-<td>
-<pre>
-<code>
+<td><pre><code>
 @Compute address of GPFSEL register and pin field        
   mov   r3, #10         @ divisor
   udiv  r0, r5, r3      @ GPFSEL number
@@ -163,12 +167,8 @@ Here's the code to perform these operations:
   lsl   r6, r6, r1      @ shift function code to pin position	 
   orr   r2, r2, r6      @ enter function code		
   str   r2, [r0]        @ update register
-</code>
-</pre>
-</td>
-<td>
-<pre>
-<code>
+</code></pre></td>
+<td><pre><code>
 // Compute address of GPFSEL register and pin field        
   mov   w18, #PINS_IN_REG  // divisor
   udiv  w15, w20, w18      // GPFSEL number
@@ -191,8 +191,19 @@ Here's the code to perform these operations:
   lsl   w21, w21, w16    // shift function code to pin position
   orr   w17, w17, w21    // enter function code
   str   w17, [x15]	 // update register
-</code></pre>
-</td>
+</code></pre></td>
 </tr>
 </table>
-<div id="loadSingle">NB: we need to load a 32 bit register, using the simple <code>ldr</code> here would be a mistake, since it loads 64 bits and therefore cannot perform a misaligned memory access, as the one in our case (an address ending with -04 cannot be directly accessed in a 64bits architecture), trying to do this will probably result in a segmentation fault. The instruction ldrsw (load single word) makes all the work for you. </div>
+<h5 id="loadSingle">NB:</h5> we need to load a 32 bit register, using the simple <code>ldr</code> here would be a mistake, since it loads 64 bits and therefore cannot perform a misaligned memory access, as the one in our case (an address ending with -04 cannot be directly accessed in a 64bits architecture), trying to do this will probably result in a segmentation fault. The instruction ldrsw (load single word) makes all the work for you. </div>
+Now that we have selected the function of the pin, we're ready to modify its value.
+<br>
+<h4 id="initialize">3 - Initialize the voltage of the pin to Vcc, to be sure that our LED is initially off</h4>
+The code in charge to modify the value of the pin, is implemented in gpioPinSetxx.s. To modify the value of a pin, we need to write the GPSET registers, which are 2 32-bit registers which contain 1 bit per pin, that if set to one will pull up the pin to HIGH.
+<br> The GPSET registers are found at a offset of 0x1c from the beginning of the GPIO. To find the address of the registers which we have to modify, we perform this division:
+<br><code>offset = (pinNumber/pin_in_regs)*4 </code><br>
+which in our case will result in (17/32)*4=0*4=0, hence pointing to GPSET0, as we expected.
+<br> As in the GPFSEL case, we need to compute the offset of the bit related to the pin in the register, and we do it just as before, computing the remainder of the previous division:
+<br><code>internal_offset=pinNumber-offset*pin_in_regs</code><br>
+which in our case will result in 17-0*32=17 as expected.
+<br>The following figure will make it all clearer:
+<img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/pin17FSET.png">
