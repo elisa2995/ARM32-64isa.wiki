@@ -219,19 +219,18 @@ Now that we have the address of the register we just need to load the word, modi
 </tr>
 <tr>
 <td>
-<code> <pre> 
-   
+<code> <pre>  <br> 
   add  r4, r0, GPSET0  	@ pointer to GPSET regs.
   mov  r5, r1          	@ save pin number
-        
+        <br>
 @ Compute address of GPSET register and pin field   
   lsr  r0, r5, #DIV_32	@ pinNumber/32 = GPSET number
   lsl  r1, r0, #DIV_32	@ r1 = GPSET number * 32 to 
-                        @ compute the remainder
+.                       @ compute the remainder
   sub  r1, r5, r1      	@ 	for relative pin position
   lsl  r0, r0, #W_SHIFT	@ 4 bytes in a register r0 = offset
   add  r0, r0, r4      	@ address of GPSETn r0 = base + offset
-              
+<br>              
 @ Set up the GPIO pin function register in programming memory
   ldr  r2, [r0]        	@ get entire register
   mov  r3, PIN         	@ one pin
@@ -241,11 +240,10 @@ Now that we have the address of the register we just need to load the word, modi
 </pre></code>
 </td>
 <td>
-<code><pre>
-
+<code><pre><br>
   add  x19, x0, GPSET0    // pointer to GPSET regs.
   mov  w20, w1            // save pin number
-        
+ <br>       
 // Compute address of GPSET register and pin field  
   lsr  w15, w20, #DIV_32  // pinNumber/32 = GPSET number
   lsl  w16, w15, #DIV_32  // w16= GPSET number * 32  
@@ -253,9 +251,8 @@ Now that we have the address of the register we just need to load the word, modi
   sub  w16, w20, w16      //     for relative pin position
   lsl  w15, w15, #W_SHIFT // 8 bytes in a register, w15=offset
   add  x15, x15, x19      // address of GPSETn, w15= base+offset
-
+<br><br>
   ldrsw	x17, [x15]	  // get entire 32 bit register
-
   mov  w18, PIN           // one pin
   lsl  w18, w18, w16   	  // shift to pin position
   orr  w17, w17, w18  	  // clear bit
