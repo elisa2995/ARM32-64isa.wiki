@@ -179,7 +179,7 @@ Here's the code to perform these operations:
 // Set up the GPIO pin function register in programming memory
   lsl   w15, w15, #W_SHIFT// 4 bytes in a register , x15=offset 
   add   x15, x19, x15     // GPFSELn address , x15=base+offset
-  ldrsw x17, [x15]	  // get entire 32 bit register
+  <a href="nbLdrsw"><b>ldrsw x17, [x15]	  // get entire 32 bit register</b></a>
         
   mov   w18, w16          // need to multiply pin
   add   w16, w16, w18, lsl #1//    position by 3
@@ -191,9 +191,8 @@ Here's the code to perform these operations:
   lsl   w21, w21, w16    // shift function code to pin position
   orr   w17, w17, w21    // enter function code
   str   w17, [x15]	 // update register
-</code>
-</pre>
+</code></pre>
 </td>
 </tr>
-
 </table>
+<div id="nbLdrsw">NB: we need to load a 32 bit register, using the simple <code>ldr</code> here would be a mistake, since it loads 64 bits and therefore cannot perform a misaligned memory access, as the one in our case (an address ending with -04 cannot be directly accessed in a 64bits architecture), trying to do this will probably result in a segmentation fault. The instruction ldrsw (load single word) makes all the work for you. </div>
