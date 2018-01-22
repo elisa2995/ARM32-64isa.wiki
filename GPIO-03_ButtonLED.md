@@ -1,5 +1,5 @@
 INITIALIZE BUTTON!!!!<br>
-This programs make a LED blink 5 times when a button is pressed.
+This program makes a LED blink 5 times when a button is pressed.
 <h3>Setup</h3>
 <table>
 <tr>
