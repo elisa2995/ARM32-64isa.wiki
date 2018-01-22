@@ -5,7 +5,7 @@ SHA-256 and SHA-512 are hash functions computed with 32-bit and 64-bit words, re
 We implemented SHA-256 on the 32 bit OS, following the Wikipedia pseudocode that you can find [here](https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/pseudocodeSHA256.txt). You can find the source code of our implementation <a href="https://github.com/elisa2995/ARM32-64isa/tree/master/32bit/SHA256">here</a>.
 
 We did the same for SHA-512 on the 64 bit OS, with the pseudocode that you can find [here](https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/pseudocodeSHA512.txt). You can find the source code of our implementation <a href="https://github.com/elisa2995/ARM32-64isa/tree/master/64bit/SHA512">here</a>.
-
+<hr>
 <h3>How the program works</h3>
 Implementing these algorithms is all about following the rules, so there are only a few things to point out about our implementation. 
 The program consists of 2 source files, one implemented in C (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/sha256.c">sha256.c</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/sha512.c">sha512.c</a>)and the other one in Assembly (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/SHA256/sha256.s">sha256.s</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/SHA512/sha512.s">sha512.s</a>).
