@@ -179,7 +179,7 @@ Here's the code to perform these operations:
 // Set up the GPIO pin function register in programming memory
   lsl   w15, w15, #W_SHIFT// 4 bytes in a register , x15=offset 
   add   x15, x19, x15     // GPFSELn address , x15=base+offset
-  <a href="nbLdrsw"><b>ldrsw x17, [x15]	  // get entire 32 bit register</b></a>
+  <a href="#nbLdrsw"><b>ldrsw x17, [x15]	  // get entire 32 bit register</b></a>
         
   mov   w18, w16          // need to multiply pin
   add   w16, w16, w18, lsl #1//    position by 3
