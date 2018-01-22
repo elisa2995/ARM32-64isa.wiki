@@ -139,52 +139,60 @@ Here's the code to perform these operations:
 </tr>
 <tr>
 <td>
- Compute address of GPFSEL register and pin field        
-    mov     r3, #10         	@ divisor
-    udiv    r0, r5, r3      	@ GPFSEL number
-        
-    mul     r1, r0, r3      	@ compute remainder
-    sub     r1, r5, r1      	@     for GPFSEL pin  
-        
-@ Set up the GPIO pin funtion register in programming memory
-    lsl     r0, r0, #W_SHIFT	@ 4 bytes in a register, r0 = offset	 
-    add     r0, r4, r0      	@ GPFSELn address		 r0 = base + offset
-    ldr     r2, [r0]        	@ get entire register
-        
-    mov     r3, r1          	@ need to multiply pin
-    add     r1, r1, r3, lsl 1   @    position by 3
-    mov     r3, PIN_FIELD   	@ gpio pin field (0b111)
-    lsl     r3, r3, r1      	@ shift to pin position
-    bic     r2, r2, r3      	@ clears the 3 bits related to the pin of interest
+<pre>
+<code>
+@Compute address of GPFSEL register and pin field        
+  mov   r3, #10         @ divisor
+  udiv  r0, r5, r3      @ GPFSEL number
 
-    lsl     r6, r6, r1      	@ shift function code to pin position	 
-    orr     r2, r2, r6      	@ enter function code		
-    str     r2, [r0]        	@ update register
+  mul   r1, r0, r3      @ compute remainder
+  sub   r1, r5, r1      @     for GPFSEL pin  
+        
+@ Set up the GPIO pin function register in programming memory
+  lsl   r0, r0, #W_SHIFT@ 4 bytes in a register, r0 = offset	 
+  add   r0, r4, r0      @ GPFSELn address, r0 = base + offset
+  ldr   r2, [r0]        @ get entire register
+        
+  mov   r3, r1          @ need to multiply pin
+  add   r1, r1, r3, lsl 1 @    position by 3
+  mov   r3, PIN_FIELD   @ gpio pin field (0b111)
+  lsl   r3, r3, r1      @ shift to pin position
+  bic   r2, r2, r3      @ clears the 3 bits related
+                        @   to the pin of interest
+
+  lsl   r6, r6, r1      @ shift function code to pin position	 
+  orr   r2, r2, r6      @ enter function code		
+  str   r2, [r0]        @ update register
+</code>
+</pre>
 </td>
 <td>
+<pre>
+<code>
 // Compute address of GPFSEL register and pin field        
-    mov     w18, #PINS_IN_REG  		// divisor
-    udiv    w15, w20, w18      		// GPFSEL number
-       
-    mul     w16, w15, w18      		// compute remainder
-    sub     w16, w20, w16      		//     for GPFSEL pin	  
+  mov   w18, #PINS_IN_REG  // divisor
+  udiv  w15, w20, w18      // GPFSEL number
+      
+  mul   w16, w15, w18      // compute remainder
+  sub   w16, w20, w16      //     for GPFSEL pin	  
 
-// Set up the GPIO pin funtion register in programming memory
-
-    lsl     w15, w15, #W_SHIFT	    // 4 bytes in a register , x15=offset 
-    add     x15, x19, x15      		// GPFSELn address , x15=base+offset
-    ldrsw   x17, [x15]				// get entire 32 bit register
+// Set up the GPIO pin function register in programming memory
+  lsl   w15, w15, #W_SHIFT// 4 bytes in a register , x15=offset 
+  add   x15, x19, x15     // GPFSELn address , x15=base+offset
+  ldrsw x17, [x15]	  // get entire 32 bit register
         
-    mov     w18, w16          		// need to multiply pin
-    add     w16, w16, w18, lsl #1	//    position by 3
-    mov     w18, PIN_FIELD   		// gpio pin field (0b111)
+  mov   w18, w16          // need to multiply pin
+  add   w16, w16, w18, lsl #1//    position by 3
+  mov   w18, PIN_FIELD   // gpio pin field (0b111)
 
-    lsl     w18, w18, w16      		// shift to pin position
-    bic     w17, w17, w18      		// clears the 3 bits related to the pin of interest 
+  lsl   w18, w18, w16    // shift to pin position
+  bic   w17, w17, w18    // clears the 3 bits related to the pin of interest 
 
-    lsl     w21, w21, w16      		// shift function code to pin position
-    orr     w17, w17, w21      		// enter function code
-    str		w17, [x15]				// update register
+  lsl   w21, w21, w16    // shift function code to pin position
+  orr   w17, w17, w21    // enter function code
+  str   w17, [x15]	 // update register
+</code>
+</pre>
 </td>
 </tr>
 
