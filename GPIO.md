@@ -32,12 +32,13 @@ At the end of the program is important to unmap the mapped memory and close the 
 
 <h3>Our programs</h3> 
 We created different programs that uses the GPIO:
-* [BlinkLED](https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED): simple program that configures a pin as output and blinks a LED connected to it.
-* [Button](https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-02_Button): simple program that configures a pin as input and counts how many times a button connected to the pin is pressed.
-* [ButtonLED](https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-03_ButtonLED): it combines the two previous programs, blinking a LED when a button is pressed.
-* [Distance](https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-04_Distance): program that interacts with an ultrasound distance sensor and tells the user if an object has been detected.
-* [DistanceTimer](): program that integrates the previous one, exploiting the functionalities of the System Timer of the GPIO (see Broadcom peripheral specification, page 172) to calculate the distance at which an object is detected.
-
+<ul>
+<li><a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED">BlinkLED</a>: simple program that configures a pin as output and blinks a LED connected to it.</li>
+<li> <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-02_Button">Button</a>: simple program that configures a pin as input and counts how many times a button connected to the pin is pressed.</li>
+<li> <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-03_ButtonLED">ButtonLED</a>: it combines the two previous programs, blinking a LED when a button is pressed.</li>
+<li> <a  href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-04_Distance">Distance</a>: program that interacts with an ultrasound distance sensor and tells the user if an object has been detected.</li>
+<li> <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-05-DistanceTimer">DistanceTimer</a>: program that integrates the previous one, exploiting the functionalities of the System Timer of the GPIO (see Broadcom peripheral specification, page 172) to calculate the distance at which an object is detected.</li>
+</ul>
 
 
 
