@@ -1,4 +1,4 @@
-The goal of this program is decrementing a counter each time a button is pressed.
+The goal of this program is decrementing a counter each time a button is pressed. The source code can be found <a href="https://github.com/elisa2995/ARM32-64isa/tree/master/32bit/GPIO/02_Button">here 32</a> or <a href="https://github.com/elisa2995/ARM32-64isa/tree/master/64bit/GPIO/02_Button">here 64</a>.
 
 <h3>Setup</h3>
 <table>
@@ -9,7 +9,7 @@ Notice that at the beginning the voltage of the pin is floating, therefore it ma
 <td width="15%"><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/02_ButtonCircuit.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/02_ButtonCircuit.png"></a></td>
 </tr>
 </table>
-
+<hr>
 <h3>How the program works</h3>
 The program consists of 3 source files, each of them implementing a different functionality. 
 In this program we need to :
@@ -27,8 +27,8 @@ First of all, you have to find the address of GPLEV0-GPLEV1 registers, the regis
 
 <table>
 <tr>
-<th >32 bit</th>
-<th >64 bit</th>
+<th><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/02_Button/gpioPinRead32.s">32 bit</a></th>
+<th><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/02_Button/gpioPinRead64.s">64 bit</a></th>
 </tr>
 <tr>
 <td><code> add     r4, r0, GPLEV0    @ pointer to GPLEV regs.</code></td>
@@ -40,8 +40,8 @@ Then you have to find in which GPLEV registers (GPLEV0 or GPLEV1) there is the f
 The number of the GPLEV register can be found dividing the number of the pin by 32 (in every register there are 32 bit, each one dedicated to a single pin). The relative pin position within the register is given by the remainder of this division. In this part of the cose, there are no many differences between the implementations in the two different architectures, in fact, as you can see below, in AArch64 we use Wn registers that are 32 bit long.
 <table>
 <tr>
-<th >32 bit</th>
-<th >64 bit</th>
+<th><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/02_Button/gpioPinRead32.s">32 bit</a></th>
+<th><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/02_Button/gpioPinRead64.s">64 bit</a></th>
 </tr>
 <tr>
 <td><pre><code> 
@@ -71,8 +71,8 @@ It is important to notice that in AArch64 the load is performed with the instruc
 
 <table>
 <tr>
-<th >32 bit</th>
-<th >64 bit</th>
+<th><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/02_Button/gpioPinRead32.s">32 bit</a></th>
+<th><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/02_Button/gpioPinRead64.s">64 bit</a></th>
 </tr>
 <tr>
 <td><pre><code> 
@@ -102,8 +102,8 @@ In the main there are two loop:
 There are no important differences btween the implementations in the two architectures.
 <table>
 <tr>
-<th >32 bit</th>
-<th >64 bit</th>
+<th><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/02_Button/button32.s">32 bit</a></th>
+<th><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/02_Button/button64.s">64 bit</a></th>
 </tr>
 <tr>
 <td><pre><code> 
