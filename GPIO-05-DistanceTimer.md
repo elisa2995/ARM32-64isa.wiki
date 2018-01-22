@@ -15,6 +15,7 @@ The sensor works as follow: when the TRIGGER pin is kept HIGH for at leat 10 us 
 
 <h3>How the program works</h3>
 The program follows the steps of the program <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-04_Distance">Distance</a> but it also counts the round trip time of the echo, in order to retrieve the distance of the detected object.
+<h4>System Timer</h4>
 For counting the time, we used the System Timer of the Raspberry Pi and so we had to map its registers in the main memory. To do so we had to access <code>/dev/mem</code> both in AArch32 and in AArch64, hence to let this program work <b>it is mandatory</b> to run it as <code>root</code>.
 The mapping process is the same discussed at <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#mapping">BlinkLED - Mapping the GPIO memory to a main memory location</a>. Since we had to do the mapping twice (once for the GPIO memory and once for the System Timer memory) we created a source file in both architectures <code><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/05_Timer/map32.s">map32.s</a></code><code><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/05_Timer/map64.s">map64.s</a></code> which
 implements the whole mapping logic.
@@ -113,4 +114,16 @@ blt  delayLoop	// if the elapsed time is less
 </table>
 </li>
 </ul>
+
+<h4>Where is the object?</h4>
+The Ultrasonic Sensor sends out a high-frequency sound pulse. As the wave hits an object it is reflected back. 
+The speed of sound is 340 meters per second in air, so we can determine the distance of the detected object with this simple calculation:
+
+distance [cm]= (sound_speed[cm/us] * elapsed_time[us])/2 = 
+= (340 *10^-4 [cm/us]) * (elapsed_time[us]) /2 =
+= 170 * 10^-4 *elapsed_time [cm] ≃ elapsed_time/58 [cm]
+
+You have to divide by 2 because the sound wave has to travel to the object and back.
+The time that we have to use is the elapsed time between when an ultrasonic wave is transmitted and when it is received.
+
 
