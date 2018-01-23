@@ -194,7 +194,7 @@ Here's the code to perform these operations:
 </pre></code></td>
 </tr>
 </table>
-<h5 id="loadSingle">NB:</h5> we need to load a 32 bit register, using the simple <code>ldr</code> in AArch64 would be a mistake, since it cannot perform a misaligned memory access, as the one in our case (an address ending with -04 cannot be directly accessed in a 64bits architecture). Trying to do this will probably result in a segmentation fault. The instruction ldrsw (load single word) makes all the work for you. </div><br>
+<h5 id="loadSingle">NB:</h5> We need to load a 32 bit register and using the simple <code>ldr</code> in AArch64 would be a mistake. In fact in this architecture you cannot perform a misaligned memory access, as the one in our case (an address ending with -04 cannot be directly accessed in a 64bits architecture). Trying to do this will probably result in a segmentation fault. The instruction ldrsw (load single word) makes all the work for you. </div><br>
 Now that we have selected the function of the pin, we're ready to modify the pin level.
 <br>
 <h4 id="initialize">3 - Initialize the voltage of the pin to Vcc, setting its level to HIGH </h4>
