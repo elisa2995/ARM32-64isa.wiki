@@ -68,8 +68,9 @@ add x15, x15, x19     // address of GPSETn,
 </table>
 
 The only thing left to do is reading the state of the pin of interest. To do so we load the entire register of which we want to retrieve a single bit (suppose it is bit N), and for this purpose, we perform N shifts right on the register: in this way we put the bit of interest in the less significant bit of the word (See figure below).
+<img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/PinRead01.png">
 At this point, we need to clear all the other bits in the registers: therefore we perform AND operation with the mask 0x1. In this way, we obtain the value we are looking for.
-<img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/PinRead.png">
+<img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/PinRead02.png">
 
 It is important to notice that in AArch64 the load is performed with the instruction <code>ldrsw   x17, [x15]</code>. <br><code>ldrsw   Xn, [Xm]</code> is a very useful instruction that you can use when you need to retrieve only a word (32 bit) from the memory. In fact, it goes to the address specified by Xm, that can also not be a multiple of 8 bytes(normal <code>ldr</code> gives segmentation fault with this type of addresses) and retrieves only a word that is saved in the lowest part of Xn, so Wn.
 
