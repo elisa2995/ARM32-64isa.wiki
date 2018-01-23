@@ -32,7 +32,7 @@ We now analyze how each of these functionalities is implemented:
 <h4 id="mapping">1 - Mapping the GPIO memory to a main memory location</h4>
 
 This functionality is implemented in the assembly file blinkLEDxx.s.
-As explained in the intro, we first need to open the device file, which in case we're working with Raspbian (32bits) is <code>dev/gpiomem</code>, while in Gentoo (64bits) is <code>dev/mem</code>. 
+As explained in the introduction, we first need to open the device file, which in case we're working with Raspbian (32bits) is <code>dev/gpiomem</code>, while in Gentoo (64bits) is <code>dev/mem</code>. 
 Calling the open function is straightforward: since it needs 2 parameters, we need to load them in the first two registers (r0,r1 - x0,x1) as established by the Procedure Call Standard. Then we just branch and link to the function, which will return in register r0(/x0) the file descriptor.
 
 <table>
@@ -60,7 +60,7 @@ bl      open
 </tr>
 </table>
 
-The instructions following the reported ones, check whether the file was opened correctly or not (open returns a -1 if an error occurred) and eventually print a message on the screen and exit the program.
+The instructions following the reported ones, check whether the file was opened correctly or not (open returns a -1 if an error occurred) and eventually print an error message on the screen and exit the program.
 
 <br><br>
 Once the file is opened correctly, we can use the file descriptor returned by <code>open</code> to map the memory to a main memory location. As we have already seen in the intro, the <code>mmap</code> function requires 6 arguments, but the calling procedure for AARCH32 reserves only 4 register to pass parameters. This means that the function will look for the last two parameters at the top 2 positions of the stack. Therefore when working with the 32bit OS we will need to push them into the stack and pop them once the function is called, while with 64 bits we can use x0,...,x5 with no problem:
