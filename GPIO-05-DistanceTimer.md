@@ -5,8 +5,8 @@ The setup is the same discussed in <a href="https://github.com/elisa2995/ARM32-6
 <table>
 <tr>
 <td width="50%">The following images show how you have to connect the sensor and the board to let the program work. The sensor we used is the Ultrasonic Ranging Module HC-SR04, you can find <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/Sensor_HCSR04.pdf">here</a> some documentation.<br>
-The sensor has 4 legs. Starting from left to right you have to connect them to GND, pin 11 (ECHO), pin 26(TRIGGER), Vcc respectively.<br>
-The sensor works as follow: when the TRIGGER pin is kept HIGH for at leat 10 us the sensor pull up the ECHO pin and starts sending ultrasonic waves. When it receives back the first echo it pull down the ECHO pin .
+The sensor has 4 legs. Starting from left to right you have to connect them to GND, pin 11 (ECHO), pin 26(TRIGGER) and Vcc respectively.<br>
+The sensor works as follow: when the TRIGGER pin is kept HIGH for at leat 10 us the sensor pulls up the ECHO pin and starts sending ultrasonic waves. When it receives back the first echo it pulls down the ECHO pin.
 </td>
 <td><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/04_Distance.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/04_Distance.png"></a></td>
 <td width="15%"><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/04_DistanceCircuit.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/04_DistanceCircuit.png"></td>
