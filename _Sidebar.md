@@ -10,4 +10,5 @@
 <li><a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-05-DistanceTimer">05_DistanceTimer</a></li>
 </ul>
 </li>
+<li><a href="https://github.com/elisa2995/ARM32-64isa/wiki/Resources">Resources</a></li>
 </ul>
