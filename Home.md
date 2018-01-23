@@ -5,7 +5,7 @@ To compare the two different instruction sets and performances we decided to imp
 * secure hash algorithm ([SHA](https://github.com/elisa2995/ARM32-64isa/wiki/SHA)) in its two variants SHA256(32 bit) and SHA512(64 bit) 
 * programs that interact with input and output through the [GPIO](https://github.com/elisa2995/ARM32-64isa/wiki/GPIO)
 
-### Setup
+<h3> Setup</h3>
 First of all, it is necessary to install two different operating systems on the Raspberry Pi, one working at 32 bits and one at 64 bits. It's recommended to use two different SD cards.
 
 We decided to install Raspbian as our 32 bit OS, you can find it on the official website of [Raspberry Pi](https://www.raspberrypi.org/downloads/).
@@ -14,7 +14,7 @@ For the 64 bit OS we decided to install Gentoo, which has a full documented wiki
 
 When the boot is completed, you should verify to have on your OS a working version of the GNU Project Debugger ([GDB](https://www.gnu.org/software/gdb/)) for debugging purposes.
 
-To work with the Raspberry Pi you could simply attach it to a monitor, a mouse and a keyboard but we found it easier to work with it remotely from our laptop, but if it is not your case you can skip the next paragraph.
+To work with the Raspberry Pi you could simply attach it to a monitor, a mouse and a keyboard but we found it easier to work with it remotely from our laptop.
 
 <h3> Working remotely with the Raspberry Pi</h3>
 To work remotely with our board, we had to link it with an ethernet cable to a modem; in this way we were able to access it exploiting the network protocol SSH.
