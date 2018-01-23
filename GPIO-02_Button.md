@@ -24,7 +24,7 @@ In this program we need to :
 <h3 id="readState"> Read the state of a pin </h3>
 The implementation of the read function is made in gpioPinRead.s files (<a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/02_Button/gpioPinRead32.s">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/02_Button/gpioPinRead64.s">64bit</a>).
 This function needs as input the address of the GPIO in mapped memory and the number of the pin of which you want to read the state.<br>
-First of all, you have to find the address of GPLEV0-GPLEV1 registers, the registers in which the states of the pins are saved (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO#pinSetting">GPIO introduction</a>). To do so you simply have to add the offset of GPLEV (you can find it on Broadcom documentation) to the GPIO address in mapped memory.
+First of all, you have to find the address of GPLEV0-GPLEV1 registers, the registers in which the states of the pins are saved (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO#pinSetting">GPIO introduction</a>). To do so you simply have to add the offset of GPLEV (you can find it in Broadcom documentation) to the GPIO address in mapped memory.
 
 <table>
 <tr>
@@ -67,7 +67,7 @@ add x15, x15, x19     // address of GPSETn,
 </tr>
 </table>
 
-The only thing left to do is reading the state of the pin of interest. To do so we load the entire register of which we want to retrieve a single bit (suppose it is bit N), and for this purpose, we perform N shifts right on the register: in this way we put the bit of interest in the less significant bit of the word. (See figure)
+The only thing left to do is reading the state of the pin of interest. To do so we load the entire register of which we want to retrieve a single bit (suppose it is bit N), and for this purpose, we perform N shifts right on the register: in this way we put the bit of interest in the less significant bit of the word (See figure below).
 At this point, we need to clear all the other bits in the registers: therefore we perform AND operation with the mask 0x1. In this way, we obtain the value we are looking for.
 <img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/PinRead.png">
 
