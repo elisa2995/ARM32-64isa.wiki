@@ -6,7 +6,7 @@ The setup is the same discussed in <a href="https://github.com/elisa2995/ARM32-6
 <tr>
 <td width="50%">The following images show how you have to connect the sensor and the board to let the program work. The sensor we used is the Ultrasonic Ranging Module HC-SR04, you can find <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/Sensor_HCSR04.pdf">here</a> some documentation.<br>
 The sensor has 4 legs. Starting from left to right you have to connect them to GND, pin 11 (ECHO), pin 26(TRIGGER) and Vcc respectively.<br>
-The sensor works as follow: when the TRIGGER pin is kept HIGH for at leat 10 us the sensor pulls up the ECHO pin and starts sending ultrasonic waves. When it receives back the first echo it pulls down the ECHO pin.
+The sensor works as follow: when the TRIGGER pin is kept HIGH for at leat 10 μs the sensor pulls up the ECHO pin and starts sending ultrasonic waves. When it receives back the first echo it pulls down the ECHO pin.
 </td>
 <td><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/04_Distance.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/04_Distance.png"></a></td>
 <td width="15%"><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/04_DistanceCircuit.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/04_DistanceCircuit.png"></td>
@@ -119,9 +119,9 @@ blt  delayLoop	// if the elapsed time is less
 The Ultrasonic Sensor sends out a high-frequency sound pulse. As the wave hits an object it is reflected back. 
 The speed of sound is 340 meters per second in air, so we can determine the distance of the detected object with this simple calculation:<br><br>
 
-distance [cm]= (sound_speed[cm/us] * elapsed_time[us])/2 = 
-= (340 *10^-4 [cm/us]) * (elapsed_time[us]) /2 =
-= 170 * 10^-4 *elapsed_time [cm] ≃ elapsed_time/58 [cm]
+distance [cm]= (sound_speed[cm/μs] * elapsed_time[μs])/2 = 
+<br>= (340 *10^-4 [cm/μs]) * (elapsed_time[μs]) /2 =
+<br>= 170 * 10^-4 *elapsed_time [cm] ≃ elapsed_time/58 [cm]
 
 You have to divide by 2 because the sound wave has to travel to the object and back.
 The time that we have to use is the elapsed time between when an ultrasonic wave is transmitted and when it is received.
