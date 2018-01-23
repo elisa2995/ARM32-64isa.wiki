@@ -197,7 +197,7 @@ Here's the code to perform these operations:
 <h5 id="loadSingle">NB:</h5> we need to load a 32 bit register, using the simple <code>ldr</code> in AArch64 would be a mistake, since it cannot perform a misaligned memory access, as the one in our case (an address ending with -04 cannot be directly accessed in a 64bits architecture). Trying to do this will probably result in a segmentation fault. The instruction ldrsw (load single word) makes all the work for you. </div><br>
 Now that we have selected the function of the pin, we're ready to modify the pin level.
 <br>
-<h4 id="initialize">3 - Initialize the voltage of the pin to Vcc, to be sure that our LED is initially off</h4>
+<h4 id="initialize">3 - Initialize the voltage of the pin to Vcc, setting its level to HIGH </h4>
 The code in charge to set high the level of the pin is implemented in gpioPinSetxx.s. This file basically consist of a single routine, which takes as input the address of the GPIO in mapped memory and the pin number, and updates the right register accordingly. This routine will be called outside this file, hence it is made global through the global directive (<code>.global gpioPinSet</code>). To modify the value of a pin, we need to write the GPSET registers, which are 2 32-bit registers which contain 1 bit per pin, that if set to one will pull up the pin to HIGH.
 <br> The GPSET registers are found at an offset of 0x1c from the beginning of the GPIO. To find the address of the registers which we have to modify, we perform this division:
 <br><code>offset = (pinNumber/pin_in_regs)*4 </code><br>
