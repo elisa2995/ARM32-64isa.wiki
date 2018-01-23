@@ -17,7 +17,7 @@ In this program we need to :
 <ol>
 <li>Map the GPIO memory to a main memory location so that we can access it (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#mapping">blinkLED - Mapping the GPIO memory to a main memory location</a> explanation)</li>
 <li>Configure the pin function to input (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#configure">blinkLED - Configure the pin function</a> explanation)</li>
-<li>Initialize the voltage of the pin to GND (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED/_edit">blinkLED</a> explanation)</li>
+<li>Initialize the voltage of the pin to GND (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#initialize">blinkLED - </a> explanation)</li>
 <li>Read the state of the button and decrement consequently a counter</li>
 </ol>
 
