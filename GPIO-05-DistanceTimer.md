@@ -22,7 +22,7 @@ implements the whole mapping logic.
 The functions that use the System Timer are implemented in <code><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/05_Timer/systemTimer32.s">SystemTimer32</a></code> and  <code><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/05_Timer/systemTimer64.s">SystemTimer64</a></code>.
 These functions are:
 <ul>
-<li><code>getTimestamp</code><br> This function returns the current timestamp. This value is represented as a 64 bit number so to store the whole content in AArch32 we have to use two registers. Even if it could seem easier to get this value in AArch64, trying to load it with a single <code>ldr</code> would lead to a segmentation fault because the address is not a multiple of 8. To solve this problem it is necessary to load the higher and lower part separately and then combine them in a single 64 register. 
+<li><code>getTimestamp</code><br> This function returns the current timestamp. This value is represented as a 64 bit number so to store the whole content in AArch32 we have to use two registers. Even if it could seem easier to get this value in AArch64, trying to load it with a single <code>ldr</code> would lead to a segmentation fault because the address is not a multiple of 8 bytes. To solve this problem it is necessary to load the higher and lower part separately and then combine them in a single 64 register. 
 <table>
 <tr>
 <td>32 bit</td>
