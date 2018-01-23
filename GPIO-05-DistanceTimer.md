@@ -14,8 +14,8 @@ The sensor works as follow: when the TRIGGER pin is kept HIGH for at leat 10 μs
 </table>
 
 <h3>How the program works</h3>
-The program follows the steps of the program <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-04_Distance">Distance</a> but it also counts the round trip time of the echo, in order to retrieve the distance of the detected object. 
-This program exploits the System Timer of the Raspberry Pi and we found some useful tips at <a href="https://www.cl.cam.ac.uk/projects/raspberrypi/tutorials/os/ok04.html">Baking Pi – Operating Systems Development</a>.
+The program follows the steps of the program <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-04_Distance">Distance</a> but it also counts the round trip time of the echo, in order to retrieve the distance of the detected object. <br>
+It exploits the System Timer of the Raspberry Pi and we found some useful tips at <a href="https://www.cl.cam.ac.uk/projects/raspberrypi/tutorials/os/ok04.html">Baking Pi – Operating Systems Development</a>.
 <h4>System Timer</h4>
 For counting the time, we had to map the registers of the System Timer in the main memory. To do so we had to access <code>/dev/mem</code> both in AArch32 and in AArch64, hence to let this program work <b>it is mandatory</b> to run it as <code>root</code>.
 The mapping process is the same discussed at <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#mapping">BlinkLED - Mapping the GPIO memory to a main memory location</a>. Since we had to do the mapping twice (once for the GPIO memory and once for the System Timer memory) we created a source file in both architectures <code><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/32bit/GPIO/05_Timer/map32.s">map32.s</a></code><code><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/64bit/GPIO/05_Timer/map64.s">map64.s</a></code> which
