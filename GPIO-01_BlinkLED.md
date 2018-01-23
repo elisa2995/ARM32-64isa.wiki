@@ -208,7 +208,7 @@ which in our case will result in 17-0*32=17 as expected. This number indicates t
 <br>The following figure will clarify it all:
 <img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/pin17FSET.png">
 <br>
-Now that we have the address of the register we just need to load the word, modify it and store the value back as we did before. The code to perform these operations is the following:
+Now that we have the address of the register we just need to load the word, modify it and store the value back as we did before. The code to perform these operationsis pretty much the same in the two architectures:
 <table>
 <tr>
 <th><a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinSet32.s">32bit</a>
