@@ -194,7 +194,7 @@ Here's the code to perform these operations:
 </pre></code></td>
 </tr>
 </table>
-<h5 id="loadSingle">NB:</h5> we need to load a 32 bit register, using the simple <code>ldr</code> here would be a mistake, since it loads 64 bits and therefore cannot perform a misaligned memory access, as the one in our case (an address ending with -04 cannot be directly accessed in a 64bits architecture). Trying to do this will probably result in a segmentation fault. The instruction ldrsw (load single word) makes all the work for you. </div><br>
+<h5 id="loadSingle">NB:</h5> we need to load a 32 bit register, using the simple <code>ldr</code> in AArch64 would be a mistake, since it cannot perform a misaligned memory access, as the one in our case (an address ending with -04 cannot be directly accessed in a 64bits architecture). Trying to do this will probably result in a segmentation fault. The instruction ldrsw (load single word) makes all the work for you. </div><br>
 Now that we have selected the function of the pin, we're ready to modify the pin level.
 <br>
 <h4 id="initialize">3 - Initialize the voltage of the pin to Vcc, to be sure that our LED is initially off</h4>
@@ -204,7 +204,7 @@ The code in charge to set high the level of the pin is implemented in gpioPinSet
 which in our case will result in (17/32)*4=0*4=0, hence pointing to GPSET0, as we expected.
 <br> As in the GPFSEL case, we need to compute the offset of the bit within the register, and we do it just as before, computing the remainder of the previous division:
 <br><code>internal_offset=pinNumber-offset*pin_in_regs</code><br>
-which in our case will result in 17-0*32=17 as expected. This number indicates the number left shift we have to perform in order to pull our pin up.
+which in our case will result in 17-0*32=17 as expected. This number indicates the number left shift we have to perform in order to find the bit dedicated to our pin.
 <br>The following figure will clarify it all:
 <img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/pin17FSET.png">
 <br>
@@ -265,7 +265,7 @@ Now that we have the address of the register we just need to load the word, modi
 </table>
 Calling this routine with input register 17 will pull it up to HIGH, turning the LED off. 
 <h4 id="blink"> 4 -Switch 5 times between LOW and HIGH voltage, waiting 1 second in each state, to make the LED blink</h4>
-To blink our LED, we just need to switch tbe pin level from HIGH to LOW, waiting some time between the two trasitions. Pulling the pin down is basically the same as pulling it up, but in this case we will need to update the GPCLR registers. The part of the program that is in charge of configuring the pin functions is implemented in the assembly files gpioPinClrxx.s (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinClr32.s">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/gpioPinClr64.s">64bit</a>).
+To blink our LED, we just need to switch the pin level from HIGH to LOW, waiting some time between the two trasitions. Pulling the pin down is basically the same as pulling it up, but in this case we will need to update the GPCLR registers. The part of the program that is in charge of configuring the pin functions is implemented in the assembly files gpioPinClrxx.s (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinClr32.s">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/gpioPinClr64.s">64bit</a>).
 <br> The implementation of this function is straightforward, it is basically the same as gpioPinSet, hence will be not commented here.
 <br> To blink the led 5 times we implemeneted a loop and waited 1 second between each transition, as you can see in the code:
 <table>
