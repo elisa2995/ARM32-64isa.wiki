@@ -36,12 +36,12 @@ Implementing these algorithms was a good startpoint to see the differences betwe
 <td><code>stp	Xn, Xm, [sp, #-16]!</code>
 
 <code>ldp Xn, Xm, [sp], #16</code></td>
-<td>In 64 bit isa there are not <code>push</code> and <code>pop</code> instructions, so to do these operations you have to directly store and load the values into the stack. You can take advantage of the instructions <code>stp</code> and <code>ldp</code> that allow you, respectively, to store and load 2 registers at a time (in this way it's easier to maintain the alignment of the stack, that has to be 16 bytes)(example: <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.s#L96">push 32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.s#L115">pop 32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/64bit/SHA512/sha512.s#L141-L143">push 64bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/64bit/SHA512/sha512.s#L160-L162">pop 64bits</a></td>
+<td>In 64 bit isa there are not <code>push</code> and <code>pop</code> instructions, so to do these operations you have to directly store and load the values into the stack. You can take advantage of the instructions <code>stp</code> and <code>ldp</code> that allow you, respectively, to store and load 2 registers at a time (in this way it's easier to maintain the alignment of the stack, that has to be 16 bytes)(example: <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.s#L96">push 32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.s#L115">pop 32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/64bit/SHA512/sha512.s#L141-L143">push 64bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/64bit/SHA512/sha512.s#L160-L162">pop 64bits</a>)</td>
 </tr>
 <tr>
 <td><code>bx lr</code></td>
 <td><code>ret</code></td>
-<td>In 64 bit isa there is an instruction <code>ret</code> that directly branches to the address contained in <code>lr</code> (<code>pc</code> <= <code>lr</code>) (example: <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.s#L116">32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/64bit/SHA512/sha512.s#L163">64bits</a>)</td>
+<td>In 64 bit isa there is an instruction (<code>ret</code>) that directly branches to the address contained in <code>lr</code> (<code>pc</code> <= <code>lr</code>) (example: <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/32bit/SHA256/sha256.s#L116">32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/bcf2054feed721c2a1be7876111c86123d2067c3/64bit/SHA512/sha512.s#L163">64bits</a>)</td>
 </tr>
 <tr>
 <td><code>rsb Rn, Operand2</code></td>
@@ -68,7 +68,7 @@ Other differences we found out are:
 <tr>
 <td><code>r0-r15</code></td>
 <td><code>x0-x30</code></td>
-<td>In 64 bit architecture there are 31 integer registers in user mode, while in 32 bit there are only 16 of them. Particularities of AArch64 is that the program counter <code>pc</code> is no longer accessible and there is a dedicate stack pointer <code>sp</code>. On the contrary, in AArch32 the <code>pc</code> is accesible from register <code>r15</code> and the<code>sp</code> is saved in register<code>r13</code>.</td>
+<td>In 64 bit architecture there are 31 integer registers in user mode, while in 32 bit there are only 16 of them. Particularities of AArch64 is that the program counter <code>pc</code> is no longer accessible and there is a dedicate stack pointer <code>sp</code>. On the contrary, in AArch32 the <code>pc</code> is accesible (register <code>r15</code>) and the<code>sp</code> is saved in register<code>r13</code>.</td>
 </tr>
 <tr>
 <td><code>.align 2</code>
@@ -92,18 +92,18 @@ Other differences we found out are:
 <code>x19-x28</code> callee-saved regs
 </td>
 <td>The Procedure Call standard is different in the two architectures:
-in AArch32, there are only 4 registers to use as function parameters and there are not caller-saved registers.
-In AArch64, there are 8 registers dedicated to passing parameters and there are also caller-saved registers. To maintain the parallelism between the architectures and to do more or less the same number of instructions(pushes, pops) we didn't use the caller-saved registers. Therefore besides rare cases there is a direct correspondence between the registers used in the 32bits implementation and the ones used in the 64 bits implementation: when in 32 bit we use rn, in 64 bit we will use x(n+15).</td>
+in AArch32, you can use only 4 registers function parameters and there are not caller-saved registers.
+In AArch64, there are 8 registers dedicated to passing parameters and there are also caller-saved registers. To maintain the parallelism between the architectures and to do more or less the same number of instructions(pushes, pops) we didn't use the caller-saved registers. Therefore besides rare cases there is a direct correspondence between the registers used in the 32bits implementation and the ones used in the 64 bits implementation: when in 32 bit we use Rn, in 64 bit we will use X(n+15).</td>
 </tr>
 </table>
 
 <h3>Statistics</h3>
 To compare performances of the two algorithms we have run 20 times each algorithm with the same input string.
-First we used the input "computer architectures" (22 characters) and then we used an entire paragraph from a Lorem Ipsum generator (771 characters). We have aggregated data into boxplots, shown in the figure below:
+First, we used the input "computer architectures" (22 characters) and then we used an entire paragraph from a Lorem Ipsum generator (771 characters). We have aggregated data into boxplots, shown in the figure below:
 <br><br>
 
 <center>
 [[https://github.com/elisa2995/ARM32-64isa/blob/master/media/SHAPerfComp.png]]
 </center>
 
-As you can see from the picture, the algorithm running in AArch64 is faster than the on in AArch32, even though for each chunk it performs more computations (the message schedule array has 80 entry instead of 64).
+As you can see from the picture, the algorithm running in AArch64 is faster than the one in AArch32, even though for each chunk it performs more computations (the message schedule array has 80 entry instead of 64).
