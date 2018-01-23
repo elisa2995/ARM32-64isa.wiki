@@ -109,7 +109,7 @@ Once the file is opened correctly, we can use the file descriptor returned by <c
 Now that we can access the GPIO registers, we need to configure the function of the pin, hence we need to modify the GPFSEL registers, which can be found at the beginning of the GPIO memory (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO#pinSetting">here</a>).
 <br>
 The part of the program that is in charge of configuring the pin functions is implemented in the assembly files gpioPinFSelectxx.s (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinFSelect32.s">32bit</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/gpioPinFSelect64.s">64bit</a>). This file basically consist of a single routine, which takes as input the address of the GPIO in mapped memory, the pin number and the desired function, and updates the right register accordingly. This routine will be called outside this file, hence it is made global through the global directive (<code>.global gpioPinFselect</code> (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/gpioPinFSelect32.s#L18">32bit</a>,<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/gpioPinFSelect64.s#L15">64bit</a>)).
-<br> The first thing to do here is to find out the address of the register that we want to modify. Each GPFsel register configures up to 10 pins, and reserver 3 bits for each pin (hence bit 30-31 are not used). As reported in the BCM2835 documentation at page 92, the function codes are:
+<br> Each GPFsel register configures up to 10 pins, and reserver 3 bits for each pin (hence bit 30-31 are not used). As reported in the BCM2835 documentation at page 92, the function codes are:
 <ul>
 <li>000 = input</li>
 <li>001 = output</li>
@@ -122,7 +122,7 @@ The part of the program that is in charge of configuring the pin functions is im
 </ul>
 For the aim of this program we need to configure pin 17 as an ouput, therefore the third parameter passed to the function is 1 (<a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/32bit/GPIO/01_BlinkLED/blinkLED32.s#L86">32bits</a>, <a href="https://github.com/elisa2995/ARM32-64isa/blob/7b6539b6a37b7b2ddbf0a719d9b15fc2110857a9/64bit/GPIO/01_BlinkLED/blinkLED64.s#L87">64bits</a>). 
 
-<br>The first thing to do now, is to find out the address of the register we're going to modify, which will be a base + an offset calculated as follows:
+<br>The first thing to do now, is to find out the address of the register we're going to modify, which will be the sum a base and an offset. The base is the address of the GPIO in mapped memory and the offset is calculated as follows:
 <br><code>offset = (pinNumber/pins_per_regs)*4 (bytes for each register)</code> <br>
 (which in our case is (17/10)\*4 = 1\*4=4, you can see in the <a href="#pin17fsel">image</a> that this is the correct offset that we need to access GPFSEL1). At this point, we can load the register of interest, in order to modify its value and store it back. 
 
@@ -198,7 +198,7 @@ Here's the code to perform these operations:
 Now that we have selected the function of the pin, we're ready to modify the pin level.
 <br>
 <h4 id="initialize">3 - Initialize the voltage of the pin to Vcc, to be sure that our LED is initially off</h4>
-The code in charge to modify the value of the pin is implemented in gpioPinSetxx.s. This file basically consist of a single routine, which takes as input the address of the GPIO in mapped memory and the pin number, and updates the right register accordingly. This routine will be called outside this file, hence it is made global through the global directive (<code>.global gpioPinSet</code>). To modify the value of a pin, we need to write the GPSET registers, which are 2 32-bit registers which contain 1 bit per pin, that if set to one will pull up the pin to HIGH.
+The code in charge to set high the level of the pin is implemented in gpioPinSetxx.s. This file basically consist of a single routine, which takes as input the address of the GPIO in mapped memory and the pin number, and updates the right register accordingly. This routine will be called outside this file, hence it is made global through the global directive (<code>.global gpioPinSet</code>). To modify the value of a pin, we need to write the GPSET registers, which are 2 32-bit registers which contain 1 bit per pin, that if set to one will pull up the pin to HIGH.
 <br> The GPSET registers are found at an offset of 0x1c from the beginning of the GPIO. To find the address of the registers which we have to modify, we perform this division:
 <br><code>offset = (pinNumber/pin_in_regs)*4 </code><br>
 which in our case will result in (17/32)*4=0*4=0, hence pointing to GPSET0, as we expected.
