@@ -16,6 +16,6 @@ The program is composed of 5 source files and does the following operations:
 <ol>
 <li>Map the GPIO memory to a main memory location so that we can access it (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#mapping">BlinkLED - Mapping the GPIO memory to a main memory location</a> explanation)</li>
 <li>Configure the ECHO pin as input and the TRIGGER pin as output (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#configure">BlinkLED - Configure the pin function</a> explanation)</li>
-<li>Pull up the TRIGGER pin for 10 us and then pull down(see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#initialize">BlinkLED - </a> explanation) </li>
+<li>Pull up the TRIGGER pin for 10 us and then pull down(see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-01_BlinkLED#initialize">BlinkLED -  Initialize the voltage of the pin to Vcc, setting its level to HIGH </a> explanation) </li>
 <li>Keep reading the value of the ECHO pin until the first echo signal comes back (see <a href="https://github.com/elisa2995/ARM32-64isa/wiki/GPIO-02_Button#readState">Button - Read the state of a pin </a> explanation) and then it prints it on screen </li>
 </ol>
