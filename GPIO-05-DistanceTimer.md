@@ -203,7 +203,7 @@ We aggregated the measures into boxplots: <br><br>
 </tbody>
 </table>
 <br>
-From the chart we can see that:
+From the charts we can see that:
 <ul>
 <li>The performance is not affected as long as 1 CPU is free</li>
 <li>When the object is closer (17 cm), the measure is quite stable</li>
