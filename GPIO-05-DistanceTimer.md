@@ -141,15 +141,13 @@ For example to stress the CPUs at 320% we run:<br><br>
 <table>
 <tr>
 <td>
-<pre>
 <code>
 sudo stress --cpu 3
 </code><br>
 in parallel with:<br>
 <code>
-sudo cpulimit -l 20 programxx
+<pre>sudo cpulimit -l 20 programxx</pre>
 </code>
-</pre>
 </td>
 <td>
 <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/Stress320.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/Stress320.png"></a>
