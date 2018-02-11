@@ -17,4 +17,5 @@ Other useful resources:
 <li>WiringPi library official website [<a href="http://wiringpi.com/">here</a>]</li>
 <li>PuTTY - ssh and telnet client [<a href="https://www.putty.org/">here</a>]</li>
 <li>FileZilla - FTP client [<a href="https://filezilla-project.org/">here</a>]</li>
+<li>CPU usage limiter [<a href="https://github.com/opsengine/cpulimit#install-instructions">here</a>]</li>
 </ul>
