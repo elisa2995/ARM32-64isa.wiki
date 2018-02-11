@@ -136,11 +136,12 @@ To see how polling performance is affected by different CPU workloads, we exploi
 <li><a href="http://man7.org/linux/man-pages/man1/top.1.html"><code>top</code></a> command, to display Linux processes</li>
 <li>A program able to generate heavy workload</li>
 </ul>
-We decided to stress progressively the 4 CPUs (percentages are reported as based on a single CPU - e.g. 200% means that 2 CPU are fully stressed).<br>
-For example to stress the CPU at 320% we run:<br><br>
+We decided to stress progressively the 4 CPUs (percentages are reported as based on a single CPU - e.g. 200% means that 2 CPUs are fully stressed).<br>
+For example to stress the CPUs at 320% we run:<br><br>
 <table>
 <tr>
 <td>
+<pre>
 <code>
 sudo stress --cpu 3
 </code><br>
@@ -148,6 +149,7 @@ in parallel with:<br>
 <code>
 sudo cpulimit -l 20 programxx
 </code>
+</pre>
 </td>
 <td>
 <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/Stress320.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/Stress320.png"></a>
