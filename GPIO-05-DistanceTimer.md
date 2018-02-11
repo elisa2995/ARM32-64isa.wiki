@@ -127,7 +127,7 @@ distance [cm]= (sound_speed[cm/μs] * elapsed_time[μs])/2 =
 You have to divide by 2 because the sound wave has to travel to the object and back.
 The time that we have to use is the elapsed time between when an ultrasonic wave is transmitted and when it is received.
 To have a more reliable result, the program takes the measure 8 times and then it does the average. Measures (in term of elapsed time) are saved into a file called measures.txt. 
-
+<hr>
 <h3 id="poll">CPU stress and polling performance</h3>
 To see how polling performance is affected by different CPU workloads, we exploited:
 <ul>
@@ -137,7 +137,7 @@ To see how polling performance is affected by different CPU workloads, we exploi
 <li>A program able to generate heavy workload</li>
 </ul>
 We decided to stress progressively the 4 CPUs (percentages are reported as based on a single CPU - e.g. 200% means that 2 CPU are fully stressed).<br>
-For example to stress the CPU at 320% we run:
+For example to stress the CPU at 320% we run:<br><br>
 <table>
 <tr>
 <td>
@@ -154,11 +154,35 @@ sudo cpulimit -l 20 programxx
 </td>
 </tr>
 </table>
-We took 24 measures for each different workload, with objects at 17cm and 189cm. We obtained these results:
+<h4>Performance analysis</h4>
+We took 24 measures for each different workload, with objects at 17cm and 189cm. We obtained these results:<br><br>
 <table>
 <thead>
 <tr>
-<th>OS</th>
+<th>Arch</th>
+<th>17 cm</th>
+<th>189 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 bit</td>
+<td><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/m17b32.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/m17b32.png"></a></td>
+<td><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/m189b32.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/m189b32.png"></a></td>
+</tr>
+<tr>
+<td>64 bit</td>
+<td><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/m17b64.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/m17b64.png"></a></td>
+<td><a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/m189b64.png"><img src="https://github.com/elisa2995/ARM32-64isa/blob/master/media/m189b64.png"></a></td>
+</tr>
+</tbody>
+</table>
+<br>
+We aggregated the measures into boxplots: <br><br>
+<table>
+<thead>
+<tr>
+<th>Arch</th>
 <th>17 cm</th>
 <th>189 cm</th>
 </tr>
@@ -176,9 +200,10 @@ We took 24 measures for each different workload, with objects at 17cm and 189cm.
 </tr>
 </tbody>
 </table>
+<br>
 From the chart we can see that:
 <ul>
 <li>The performance is not affected as long as 1 CPU is free</li>
-<li>When the object is closer, the measure is quite stable</li>
-<li>As the distance increases, the measure progressively worsens with the workload: the number of outliers grows up to 5/24 when the stress is maximum</li>
+<li>When the object is closer (17 cm), the measure is quite stable</li>
+<li>At 189 cm, the measure progressively worsens with the workload: the number of outliers grows up to 5/24 when the stress is maximum</li>
 </ul>
