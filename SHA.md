@@ -106,4 +106,4 @@ First, we used a 53kB and then a 209 KB input string. We have aggregated data in
 <a href="https://github.com/elisa2995/ARM32-64isa/blob/master/media/sha.jpg">[[https://github.com/elisa2995/ARM32-64isa/blob/master/media/sha.jpg]]</a>
 </center>
 
-As you can see from the picture, the algorithm running in AArch64 is faster than the one in AArch32, even though for each chunk it performs more computations (the message schedule array has 80 entry instead of 64).
+As you can see from the picture, the algorithm running in AArch64 is faster than the one in AArch32, even though for each chunk it performs more computations (the message schedule array has 80 entry instead of 64). This is due to the fact that AArch64 allows the compiler to better optimize the code and the memory accesses.
