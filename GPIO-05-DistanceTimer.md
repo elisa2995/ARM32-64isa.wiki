@@ -71,50 +71,6 @@ sub 	x0, x1, x0
 </tr>
 </table>
 </li>
-<li><code>delay</code><br>
-This function receives as input how many microsecods you want to wait for. First, <code>getTimestamp</code> is called to get the start time and then a loop begins. For each iteration the current timestamp is compared with the start time (with the function <code>getElapsedTime</code>) and when their difference exceeds the input delay the function ends.
-<table>
-<tr>
-<td>32 bit</td>
-<td>64 bit</td>
-</tr>
-<tr>
-<td><pre><code>
-mov  r4, r0        @ time to wait for
-bl  getTimestamp
-mov  r5, r0
-mov  r6, r1
-
-delayLoop:
-bl  getTimestamp
-mov  r2, r0        @ lower 32 bits of current timestamp
-mov  r3, r1	   @ higher 32 bits of current timestamp
-mov  r0, r5	   @ lower 32 bits of start time
-mov  r1, r6	   @ higher 32 bits of start time
-bl  getElapsedTime
-cmp  r0, r4
-blt  delayLoop	   @ if the elapsed time is less 
-                   @ than the time we have to wait for
-</code></pre></td>
-<td><pre><code>
-mov  x19, x0     // time to wait for
-bl  getTimestamp
-mov  x20, x0	 // start time	
-
-// Wait until the timer exceeds	
-delayLoop:	
-bl  getTimestamp
-mov  x1, x0	// current time
-mov  x0, x20	// start time
-bl  getElapsedTime
-cmp  x0, x19
-blt  delayLoop	// if the elapsed time is less
-                // than the time to wait for
-</code></pre></td>
-</tr>
-</table>
-</li>
-</ul>
 
 <h4>Where is the object?</h4>
 The Ultrasonic Sensor sends out a high-frequency sound pulse. As the wave hits an object it is reflected back. 
