@@ -128,22 +128,21 @@ readAgain:
   bgt     countLoop      @ loop until 0
 </code></pre>
 <td><pre><code> 
-countLoop:
 readAgain:
-  ldr	x0, =100000	// wait 0.1 s
-  bl 	usleep
-  mov 	x0, x20		// programming memory
-  mov 	x1, #PIN_BTN 	// pin to read
-  bl 	gpioPinRead
-  cmp	x0, #1		// x0=1 if the button is pressed
-  bne	readAgain
-// Print the value of the counter
-  ldr 	x0, messageAddr
-  mov	x1, x21
-  sub	x1, x1, #1
-  bl 	printf		
-  subs    x21, x21, #1  // decrement counter
-  bgt     countLoop   	// loop until 0
+ldr x0, =1	// MODIFY THIS VALUE TO SEE THE EFFECT THE BOUNCE
+bl usleep
+mov x22, x23	// save old level of the pin in x22
+mov x0, x20	// programming memory
+mov x1, #PIN_BTN // pin to read
+bl gpioPinRead
+	
+//If we detect a rising edge, we decrement the counter
+// Rising edge(transition from 0 to 1): _|¯
+mov x23, x0	// x23=new level of the pin
+cmp x23, #1	// x23=1 if the button has been pressed	
+bne readAgain
+cmp x22, #0				
+bne readAgain	// if not rising edge
         
 </code></pre></td>
 </tr>
