@@ -71,7 +71,7 @@ sub 	x0, x1, x0
 </tr>
 </table>
 </li>
-
+</ul>
 <h4>Where is the object?</h4>
 The Ultrasonic Sensor sends out a high-frequency sound pulse. As the wave hits an object it is reflected back. 
 The speed of sound is 340 meters per second in air, so we can determine the distance of the detected object with this simple calculation:<br><br>
